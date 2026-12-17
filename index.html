@@ -162,11 +162,6 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 30px}
 .steps div{border:1px solid #26272b;border-radius:12px;padding:12px}
 .steps b{display:block;font-size:14px}.steps span{font-size:13px;color:#a2a4a9}
-.pipe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
-.pipe span{border:1px solid #26272b;border-radius:10px;padding:8px 12px}
-.pipe em{font-style:normal;color:#a2a4a9}
-.pipe b{font-weight:400}
-@media(max-width:640px){.pipe{flex-direction:column;align-items:flex-start}.pipe b{transform:rotate(90deg);margin-left:14px}}
 .app.anim .meter i{transform:scaleX(var(--q,0));transform-origin:left}
 .app.anim .fd{opacity:var(--f,0);transform:translateY(calc((1 - var(--f,0))*10px))}
 @media(max-width:900px){.dd{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.body{grid-template-columns:1fr}.side{display:none}}
@@ -184,9 +179,6 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
         <div><b>3 · Suggestions</b><span>Concrete rewrites and missing criteria</span></div>
         <div><b>4 · Trace</b><span>Linked to sources, use cases and stories</span></div>
       </div>
-      <h3 style="font-size:20px;margin-bottom:12px">Technical setup (simplified)</h3>
-      <div class="pipe"><span>Import <em>Jira &amp; Confluence API · docs · text</em></span><b aria-hidden="true">→</b><span>Processing <em>rules · BM25 · LLM</em></span><b aria-hidden="true">→</b><span>Output <em>scores · stories · coverage</em></span></div>
-      <p class="lead" style="font-size:14px">The deterministic core runs locally and offline. Generative steps are optional and go through a provider-neutral adapter.</p>
     </div>
     <div>
       <div class="app" id="ddapp" aria-label="Illustrative interface of the requirements quality tool">
