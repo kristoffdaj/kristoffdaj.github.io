@@ -145,6 +145,10 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;transition:box-shadow .9s}
 .flip .face:hover{transform:none;box-shadow:none}
 .flip .face.back,.flip .face.back:hover{transform:rotateY(180deg)}
+/* Rückseite: gleiche Gestaltung, leicht blau getönt, damit man sieht, dass man umgedreht hat */
+.flip .face.back{--ink:light-dark(#3b5bdb,#91a7ff);--line:light-dark(#dde3fa,#2a3150);--soft:light-dark(#eef1fd,#171b2e);background:light-dark(#fbfcff,#10121c)}
+.flip .face.back .k,.flip .face.back .tags span{color:light-dark(#3b5bdb,#91a7ff)}
+.flip .face.back .mini [style*="background:#0b0b0c"]{background:#1b2550!important;border-color:#1b2550!important}
 .flip.lift{animation:lift .9s cubic-bezier(.3,.1,.2,1)}
 .flip.lift .face{box-shadow:0 22px 44px rgba(0,0,0,.16)}
 @keyframes lift{0%{transform:none}45%{transform:translateY(-8px) scale(1.035)}100%{transform:none}}
