@@ -98,8 +98,11 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 <style>
 #work{background:var(--soft)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;transition:transform .2s,box-shadow .2s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;transition:transform .2s,box-shadow .2s}
+.card .mini{order:-1}
+.card.wide{grid-column:span 2;grid-template-columns:minmax(0,1fr) 170px;align-content:stretch}
+.card.wide .mini{order:0}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
 .card h3{font-size:17px;letter-spacing:-.01em}
 .card .k{font-size:13px;color:var(--mut);margin:4px 0 10px}
@@ -110,7 +113,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .mini i{display:block;height:6px;border-radius:3px;background:var(--line)}
 .mini .row{display:flex;gap:5px;align-items:center}
 .mini .blk{border-radius:5px;background:var(--soft);border:1px solid var(--line)}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr) 96px}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto;grid-template-columns:minmax(0,1fr) 96px}}
 </style>
 <section id="work"><div class="wrap">
   <div class="head">
@@ -225,6 +228,7 @@ chat:()=>`<div class="blk" style="align-self:flex-end;width:65%;height:16px;back
 minutes:()=>`${ln(50)}<div class="row"><span class="blk" style="width:28px;height:28px;border-radius:50%"></span><div style="flex:1;display:grid;gap:4px">${ln(90)}${ln(70)}</div></div>${[1,2,3].map(()=>`<div class="row"><span class="blk" style="width:9px;height:9px"></span>${ln(65)}</div>`).join('')}`,
 form:()=>`${ln(55)}${[1,2].map(()=>`<div class="blk" style="height:16px"></div>`).join('')}<div class="row">${['','',''].map((x,i)=>`<span class="blk" style="flex:1;height:14px;${i==0?'background:var(--ink)':''}"></span>`).join('')}</div>${ln(40)}`,
 code:()=>`<div class="blk" style="flex:1;padding:6px;display:grid;gap:4px;background:#0b0b0c;border-color:#0b0b0c">${[40,70,55,80,35,60].map((w,i)=>`<i style="width:${w}%;margin-left:${(i%3)*8}px;background:${i%2?'#555':'#999'}"></i>`).join('')}</div>`,
+core:()=>`<div style="flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px">${[0,1].map(s=>`<div style="display:grid;gap:6px">${[1,2,3].map(()=>`<span class="blk" style="height:14px"></span>`).join('')}</div>`).join('<span class="blk" style="width:34px;height:34px;background:var(--ink);border-radius:8px"></span>')}</div>`,
 graph:()=>{const p=[[20,25],[50,18],[80,30],[30,60],[65,62],[50,88],[85,80]];const e=[[0,1],[1,2],[0,3],[1,4],[3,4],[4,5],[4,6],[2,6]];return `<svg viewBox="0 0 100 100" style="width:100%;height:100%">${e.map(x=>`<line x1="${p[x[0]][0]}" y1="${p[x[0]][1]}" x2="${p[x[1]][0]}" y2="${p[x[1]][1]}" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${p.map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${i==4?7:4.5}" fill="${i==4?'currentColor':'var(--bg)'}" stroke="currentColor"/>`).join('')}</svg>`}
 };
 const cards=[
@@ -234,12 +238,12 @@ const cards=[
 ['Specification review','Use cases · structure','Checks use cases against established writing rules and flags missing steps, actors and extensions before they reach development.',['Rule checks','Confluence API'],'spec'],
 ['Knowledge assistant','Confluence · Jira · requirements','Answers questions from Confluence spaces, the requirements base and live Jira, always with sources. Proposed changes appear as before/after cards and are written only after approval.',['RAG','MCP','Jira read-only'],'chat'],
 ['Prototype to production code','Rapid prototype → framework','Inventories the target repository, learns its conventions and translates prototype components into mergeable framework code behind an 11-point merge gate.',['AST','Code LLM','Quality gate'],'code'],
-['Secure integration core','One gateway to Jira, Confluence and AI','The only path from the tools to external systems. Permissions per tool, credentials only in the core keychain, every write on click with a version comment.',['Desktop app','Permissions','Keychain'],'graph'],
-['Shared requirements knowledge','MCP server','Makes a team\'s requirements knowledge available to the assistant and all tools through one standard interface, so every answer draws on the same source.',['MCP','Retrieval'],'list'],
-['Pattern research','UI patterns · best practice','Researches and compares established interface patterns, giving design and requirement decisions a documented basis.',['Research','LLM'],'clusters'],
-['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with an embedded AI assistant, used for usability tests before any development effort.',['Figma Make','React'],'chat']
+['Secure integration core','One gateway to Jira, Confluence and AI','The only path from the tools to external systems. Permissions per tool, credentials only in the core keychain, every write on click with a version comment.',['Desktop app','Permissions','Keychain'],'core'],
+['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with an embedded AI assistant, used for usability tests before any development effort.',['Figma Make','React'],'chat'],
+['Shared requirements knowledge','MCP server','Makes a team\'s requirements knowledge available to the assistant and all tools through one standard interface, so every answer draws on the same source.',['MCP','Retrieval'],'list',true],
+['Knowledge graph','Requirements · use cases · sources','Connects requirements, use cases, stories and their sources in one graph, so dependencies, gaps and the impact of a change become visible.',['Graph','Traceability'],'graph',true]
 ];
-document.getElementById('grid').innerHTML=cards.map(c=>`<article class="card"><div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div></article>`).join('');
+document.getElementById('grid').innerHTML=cards.map(c=>`<article class="card${c[5]?' wide':''}"><div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div></article>`).join('');
 
 
 
