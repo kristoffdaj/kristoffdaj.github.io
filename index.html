@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kristoff — AI-assisted product development</title>
+<meta name="claude:search" content="Personal portfolio website for an AI-assisted product development and business engineering practitioner. Visitors scroll through a connected tool workflow, nine capability cards with abstract interface previews, a deep dive into one requirements quality tool, working principles and skills. Monochrome black and white look with flowing line waves, similar to a minimal studio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#0b0b0c,#f2f2f2);--mut:light-dark(#5f6166,#a2a4a9);--line:light-dark(#e6e6e8,#26272b);--soft:light-dark(#f5f5f6,#151517);--card:light-dark(#ffffff,#111113);--acc:light-dark(#0b0b0c,#ffffff);--acci:light-dark(#ffffff,#0b0b0c);--ok:#1f9d55;--warn:#e0912b;--bad:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(28px,4vw,40px)}
+.lab{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px}
+.lead{color:var(--mut);max-width:62ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--acc)}
+.btn.p{background:var(--acc);color:var(--acci)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{padding:88px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font-weight:700;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:22px;font-size:14px}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+@media(max-width:720px){nav{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top">Kristoff</a>
+  <nav><a href="#system">System</a><a href="#work">Capabilities</a><a href="#deep">Deep dive</a></nav>
+  <a class="btn p" href="https://www.linkedin.com/in/kristoff-daj-516140197/" target="_blank" rel="noopener">Get in touch</a>
+</div></header>
+
+<style>
+.hero{position:relative;padding:96px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.hero p{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.art{position:relative;height:440px}
+#wave{position:absolute;inset:-40px -120px -40px -40px;width:calc(100% + 160px);height:calc(100% + 80px)}
+#wave path{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:.7}
+.float{position:absolute;right:6%;bottom:8%;width:min(300px,70%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:16px;font-size:13px}
+.float b{display:block;font-size:14px;margin-bottom:10px}
+.meter{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 12px}
+.meter i{display:block;height:100%;width:82%;background:var(--ok)}
+.chk{display:flex;gap:8px;align-items:center;padding:4px 0;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{height:320px}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>AI-assisted product development &amp; business engineering</h1>
+    <p class="lead">I design and build AI tools that turn requirements, knowledge and user feedback into better product decisions, with traceability and a human in the loop.</p>
+    <div class="cta"><a class="btn p" href="#work">View capabilities</a><a class="btn" href="#system">How it fits together</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg id="wave"></svg>
+    <div class="float">
+      <b>Requirement quality</b>
+      <span style="color:var(--mut)">Overall score</span> <strong>82 / 100</strong>
+      <div class="meter"><i></i></div>
+      <div class="chk"><span class="dot" style="background:var(--ok)"></span>Clear and testable</div>
+      <div class="chk"><span class="dot" style="background:var(--warn)"></span>Non-functional aspect missing</div>
+      <div class="chk"><span class="dot" style="background:var(--ok)"></span>Traced to use case and story</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:44px;counter-reset:s}
+.step{position:relative;text-align:center}
+.step .ic{width:60px;height:60px;margin:0 auto 12px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;background:var(--soft)}
+.step .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step:not(:last-child)::after{content:"";position:absolute;top:30px;left:calc(50% + 40px);right:calc(-50% + 34px);border-top:1px dashed var(--line)}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--mut);display:block;max-width:22ch;margin:4px auto 0}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.step::after{display:none}}
+</style>
+<section id="system" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>From idea to validated product</h2>
+  <p class="lead">A connected set of AI tools that supports the whole product journey, from discovery and research to requirements, specification, validation and implementation. Each stage hands traceable artefacts to the next.</p>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<style>
+#work{background:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.card h3{font-size:17px;letter-spacing:-.01em}
+.card .k{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.card p{font-size:14px;color:var(--mut);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.mini{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px;height:130px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.mini i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.mini .row{display:flex;gap:5px;align-items:center}
+.mini .blk{border-radius:5px;background:var(--soft);border:1px solid var(--line)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr) 96px}}
+</style>
+<section id="work"><div class="wrap">
+  <div class="head">
+    <div><h2>One toolkit. One workflow.</h2></div>
+    <p class="lead" style="max-width:44ch;margin:0">Built for real product work and in use day to day. Shown here generically, without project names or client data.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#deep{background:#0b0b0c;color:#f2f2f2}
+#deep .lab,#deep .lead{color:#a2a4a9}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start;margin-top:36px}
+.app{background:#fff;color:#0b0b0c;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);font-size:13px}
+.bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #e6e6e8;background:#f5f5f6}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d6d6d9}
+.body{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.side{border-right:1px solid #e6e6e8;padding:12px;display:flex;flex-direction:column;gap:6px;color:#5f6166}
+.side span{padding:6px 8px;border-radius:7px}.side .on{background:#0b0b0c;color:#fff}
+.main{padding:16px}
+.main h4{margin:0 0 4px;font-size:15px}
+.story{border:1px solid #e6e6e8;border-radius:10px;padding:10px 12px;color:#5f6166;margin:10px 0 14px}
+.tabs{display:flex;gap:16px;border-bottom:1px solid #e6e6e8;margin-bottom:12px;color:#5f6166}
+.tabs span{padding-bottom:8px}.tabs .on{color:#0b0b0c;border-bottom:2px solid #0b0b0c}
+.fd{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 30px}
+.steps div{border:1px solid #26272b;border-radius:12px;padding:12px}
+.steps b{display:block;font-size:14px}.steps span{font-size:13px;color:#a2a4a9}
+.pipe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.pipe span{border:1px solid #26272b;border-radius:10px;padding:8px 12px}
+.pipe em{font-style:normal;color:#a2a4a9}
+@media(max-width:900px){.dd{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.body{grid-template-columns:1fr}.side{display:none}}
+</style>
+<section id="deep"><div class="wrap">
+  <h2>Inside one tool: requirements quality</h2>
+  <div class="dd">
+    <div>
+      <h3 style="font-size:20px;margin-bottom:8px">The problem</h3>
+      <p class="lead" style="margin-top:0">Requirements arrive inconsistent, incomplete and written in many styles. Manual review is slow and error-prone, especially in complex enterprise environments with many stakeholders.</p>
+      <h3 style="font-size:20px;margin:30px 0 0">Example workflow</h3>
+      <div class="steps">
+        <div><b>1 · Input</b><span>Jira issues and Confluence pages via API, documents or plain text</span></div>
+        <div><b>2 · Analysis</b><span>Rule checks plus LLM review</span></div>
+        <div><b>3 · Suggestions</b><span>Concrete rewrites and missing criteria</span></div>
+        <div><b>4 · Trace</b><span>Linked to sources, use cases and stories</span></div>
+      </div>
+      <h3 style="font-size:20px;margin-bottom:12px">Technical setup (simplified)</h3>
+      <div class="pipe"><span>Import <em>Jira &amp; Confluence API · docs · text</em></span>→<span>Processing <em>rules · BM25 · LLM</em></span>→<span>Output <em>scores · stories · coverage</em></span></div>
+      <p class="lead" style="font-size:14px">The deterministic core runs locally and offline. Generative steps are optional and go through a provider-neutral adapter.</p>
+    </div>
+    <div>
+      <div class="app" aria-label="Illustrative interface of the requirements quality tool">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">
+          <div class="side"><span>New analysis</span><span>History</span><span class="on">Employee laptop request</span><span>Onboarding process</span><span>Mobile app feature</span><span>Export management</span></div>
+          <div class="main">
+            <h4>Requirement analysis</h4>
+            <div class="story"><strong style="color:#0b0b0c">Employee laptop request</strong><br>As an employee, I want to request a replacement laptop so that I can keep working efficiently.</div>
+            <div class="tabs"><span class="on">Analysis</span><span>Suggestions</span><span>Trace</span></div>
+            <div>Overall quality <strong>78 / 100</strong></div>
+            <div class="meter" style="background:#eee"><i style="width:78%"></i></div>
+            <div class="fd" style="background:#eaf6ef"><span class="dot" style="background:var(--ok)"></span>Clear and understandable</div>
+            <div class="fd" style="background:#fbeaea"><span class="dot" style="background:var(--bad)"></span>Missing acceptance criteria</div>
+            <div class="fd" style="background:#fdf3e6"><span class="dot" style="background:var(--warn)"></span>Technical dependencies unclear</div>
+            <div class="fd" style="background:#fdf3e6"><span class="dot" style="background:var(--warn)"></span>Consider non-functional requirements</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#a2a4a9;margin-top:10px">Illustrative sample data, not from a real project.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.end{padding:24px 0 88px}
+.box{background:#0b0b0c;color:#f2f2f2;border-radius:20px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
+.box h2{max-width:18ch}
+.box p{color:#a2a4a9;max-width:52ch}
+.box .btn{border-color:#f2f2f2;background:#f2f2f2;color:#0b0b0c}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="end" id="contact"><div class="wrap">
+  <div class="box">
+    <h2>Want a walkthrough?</h2>
+    <p>I'm happy to show how the tools work together or talk about AI in product development.</p>
+    <a class="btn" href="https://www.linkedin.com/in/kristoff-daj-516140197/" target="_blank" rel="noopener">Get in touch on LinkedIn</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Kristoff</span><span>All examples are generic and contain no client data.</span></div></footer>
+
+<script>
+{
+const I={
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 5-5"/>',
+code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>'
+};
+const flow=[['search','Discover','Ask questions across project knowledge'],['note','Capture','Turn meetings and research into insights'],['list','Specify','Extract and score requirements'],['check','Validate','Audit interfaces and specifications'],['code','Build','Translate prototypes into production code'],['hub','Orchestrate','Connect, monitor and improve it all']];
+document.getElementById('flow').innerHTML=flow.map(f=>`<div class="step"><div class="ic"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+
+const ln=w=>`<i style="width:${w}%"></i>`;
+const M={
+list:()=>[1,2,3,4,5].map((n,i)=>`<div class="row"><span class="blk" style="width:10px;height:10px;${i==1?'background:var(--ink)':''}"></span>${ln(50+((i*17)%40))}</div>`).join(''),
+score:()=>`${ln(40)}<div style="font-size:16px;font-weight:700">78</div><div class="meter" style="margin:0"><i style="width:78%"></i></div>${['ok','bad','warn'].map(c=>`<div class="row"><span class="dot" style="background:var(--${c})"></span>${ln(60)}</div>`).join('')}`,
+clusters:()=>`<svg viewBox="0 0 100 100" style="width:100%;height:100%">${[[30,35,18],[68,30,13],[55,70,20],[22,74,10]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${Array.from({length:26},(_,i)=>{const a=[[30,35,18],[68,30,13],[55,70,20],[22,74,10]][i%4];const r=a[2]*.7*Math.abs(Math.sin(i*7.1));const t=i*2.4;return `<circle cx="${a[0]+r*Math.cos(t)}" cy="${a[1]+r*Math.sin(t)}" r="2" fill="currentColor"/>`}).join('')}</svg>`,
+audit:()=>`<div class="blk" style="height:52px;position:relative"><span style="position:absolute;left:12%;top:20%;width:40%;height:40%;border:1.5px solid var(--bad);border-radius:4px"></span><span style="position:absolute;right:10%;bottom:14%;width:24%;height:30%;border:1.5px solid var(--warn);border-radius:4px"></span></div>${ln(80)}${ln(60)}${ln(70)}`,
+spec:()=>`${ln(45)}${[1,2,3].map(i=>`<div class="row"><span style="font-size:9px;color:var(--mut)">${i}.</span>${ln(55+i*10)}</div>`).join('')}<div class="row"><span class="dot" style="background:var(--warn)"></span>${ln(50)}</div>${ln(65)}`,
+chat:()=>`<div class="blk" style="align-self:flex-end;width:65%;height:16px;background:var(--ink)"></div><div class="blk" style="width:80%;height:30px"></div><div class="blk" style="align-self:flex-end;width:50%;height:16px;background:var(--ink)"></div><div class="blk" style="width:70%;height:22px"></div>`,
+minutes:()=>`${ln(50)}<div class="row"><span class="blk" style="width:28px;height:28px;border-radius:50%"></span><div style="flex:1;display:grid;gap:4px">${ln(90)}${ln(70)}</div></div>${[1,2,3].map(()=>`<div class="row"><span class="blk" style="width:9px;height:9px"></span>${ln(65)}</div>`).join('')}`,
+form:()=>`${ln(55)}${[1,2].map(()=>`<div class="blk" style="height:16px"></div>`).join('')}<div class="row">${['','',''].map((x,i)=>`<span class="blk" style="flex:1;height:14px;${i==0?'background:var(--ink)':''}"></span>`).join('')}</div>${ln(40)}`,
+code:()=>`<div class="blk" style="flex:1;padding:6px;display:grid;gap:4px;background:#0b0b0c;border-color:#0b0b0c">${[40,70,55,80,35,60].map((w,i)=>`<i style="width:${w}%;margin-left:${(i%3)*8}px;background:${i%2?'#555':'#999'}"></i>`).join('')}</div>`,
+graph:()=>{const p=[[20,25],[50,18],[80,30],[30,60],[65,62],[50,88],[85,80]];const e=[[0,1],[1,2],[0,3],[1,4],[3,4],[4,5],[4,6],[2,6]];return `<svg viewBox="0 0 100 100" style="width:100%;height:100%">${e.map(x=>`<line x1="${p[x[0]][0]}" y1="${p[x[0]][1]}" x2="${p[x[1]][0]}" y2="${p[x[1]][1]}" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${p.map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${i==4?7:4.5}" fill="${i==4?'currentColor':'var(--bg)'}" stroke="currentColor"/>`).join('')}</svg>`}
+};
+const cards=[
+['Requirements intelligence','Extract · score · trace','Pulls requirements from documents, Jira and Confluence, removes duplicates, checks clarity and testability, and links them to use cases and stories.',['Jira & Confluence API','BM25','LLM'],'score'],
+['Research synthesis','Interviews · user tests · workshops','Codes qualitative data against a codebook, clusters findings and measures saturation. Every finding stays traceable to its quote.',['NLP','Clustering','Inter-rater'],'clusters'],
+['Interface & accessibility audit','UX · UI · WCAG 2.1','Analyses screens with several vision models, merges duplicate findings and returns a weighted, prioritised list ready for tickets.',['Vision LLM','Scoring','Export'],'audit'],
+['Specification review','Use cases · structure','Checks use cases against established writing rules and flags missing steps, actors and extensions before they reach development.',['Rule checks','Confluence API'],'spec'],
+['Knowledge assistant','Confluence · Jira · requirements','Answers questions from Confluence spaces, the requirements base and live Jira, always with sources. Proposed changes appear as before/after cards and are written only after approval.',['RAG','MCP','Jira read-only'],'chat'],
+['Prototype to production code','Rapid prototype → framework','Inventories the target repository, learns its conventions and translates prototype components into mergeable framework code behind an 11-point merge gate.',['AST','Code LLM','Quality gate'],'code'],
+['Secure integration core','One gateway to Jira, Confluence and AI','The only path from the tools to external systems. Permissions per tool, credentials only in the core keychain, every write on click with a version comment.',['Desktop app','Permissions','Keychain'],'graph'],
+['Shared requirements knowledge','MCP server','Makes a team\'s requirements knowledge available to the assistant and all tools through one standard interface, so every answer draws on the same source.',['MCP','Retrieval'],'list'],
+['Pattern research','UI patterns · best practice','Researches and compares established interface patterns, giving design and requirement decisions a documented basis.',['Research','LLM'],'clusters'],
+['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with an embedded AI assistant, used for usability tests before any development effort.',['Figma Make','React'],'chat']
+];
+document.getElementById('grid').innerHTML=cards.map(c=>`<article class="card"><div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div></article>`).join('');
+
+
+
+const svg=document.getElementById('wave');
+const draw=()=>{const w=svg.clientWidth||600,h=svg.clientHeight||500;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let out='';for(let k=0;k<46;k++){let d='';const off=k/46;for(let x=0;x<=w;x+=8){const t=x/w;const y=h*(.5+.28*Math.sin(t*Math.PI*1.6+off*2.2)*Math.cos(off*Math.PI*.9+t*1.3)+(.18-off*.36)*Math.sin(t*Math.PI));d+=(x?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}out+=`<path d="${d}"/>`}svg.innerHTML=out};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
