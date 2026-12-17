@@ -135,12 +135,31 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .mini .row{display:flex;gap:5px;align-items:center}
 .mini .blk{border-radius:5px;background:var(--soft);border:1px solid var(--line)}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}.card,.card.wide{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:start}.card .mini,.card.wide .mini{order:-1;height:92px}}
+/* Mobil: je zwei Karten als Karteikarte, die sich beim Antippen umdreht */
+#gridm{display:none}
+@media(max-width:640px){#grid{display:none}#gridm{display:grid}}
+.flip{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:16px;outline:none}
+.flip:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.flip-in{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;transition:box-shadow .9s}
+.flip .face:hover{transform:none;box-shadow:none}
+.flip .face.back,.flip .face.back:hover{transform:rotateY(180deg)}
+.flip.lift{animation:lift .9s cubic-bezier(.3,.1,.2,1)}
+.flip.lift .face{box-shadow:0 22px 44px rgba(0,0,0,.16)}
+@keyframes lift{0%{transform:none}45%{transform:translateY(-8px) scale(1.035)}100%{transform:none}}
+.flip .face{padding-bottom:46px}
+.flip .turn{position:absolute;bottom:16px;right:18px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.flip .turn i{width:6px;height:6px;border-radius:50%;border:1px solid var(--mut)}
+.flip .turn i.on{background:var(--ink);border-color:var(--ink)}
+.flip .turn svg{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <section id="work"><div class="wrap">
   <div class="head">
     <div><h2>One toolkit. One workflow.</h2></div>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="grid" id="gridm"></div>
 </div></section>
 
 <style>
@@ -261,7 +280,24 @@ const cards=[
 ['Knowledge graph','Requirements · use cases · sources','Connects requirements, use cases, stories and their sources in one graph, so dependencies, gaps and the impact of a change become visible.',['Graph','Traceability'],'graph',true]
 ];
 const slug=s=>'c-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
-document.getElementById('grid').innerHTML=cards.map(c=>`<article class="card${c[5]?' wide':''}" id="${slug(c[0])}"><div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div></article>`).join('');
+const cardInner=c=>`<div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div>`;
+document.getElementById('grid').innerHTML=cards.map(c=>`<article class="card${c[5]?' wide':''}" id="${slug(c[0])}">${cardInner(c)}</article>`).join('');
+
+// Mobil: thematische Paare als Karteikarten (Vorder- und Rückseite), die breiten Karten bleiben einzeln
+const byName=n=>cards.find(c=>c[0]===n);
+const pairs=[['Requirements intelligence','Specification review'],['Research synthesis','Interface & accessibility audit'],['Interactive prototypes','Prototype to production code'],['Knowledge assistant','Secure integration core']];
+const turnIco='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>';
+const face=(c,side)=>`<article class="card face ${side}" data-id="${slug(c[0])}"${side==='back'?' aria-hidden="true"':''}>${cardInner(c)}<span class="turn" aria-hidden="true"><i class="${side==='front'?'on':''}"></i><i class="${side==='back'?'on':''}"></i>${turnIco}</span></article>`;
+document.getElementById('gridm').innerHTML=pairs.map(([a,b])=>`<div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="${a}. Tap to show ${b}"><div class="flip-in">${face(byName(a),'front')}${face(byName(b),'back')}</div></div>`).join('')
+  +cards.filter(c=>c[5]).map(c=>`<article class="card" data-id="${slug(c[0])}">${cardInner(c)}</article>`).join('');
+const flipTo=(f,back)=>{if(f.classList.contains('on')===back)return;f.classList.toggle('on',back);f.setAttribute('aria-pressed',back);
+  const [fr,bk]=f.querySelectorAll('.face');fr.setAttribute('aria-hidden',back);bk.setAttribute('aria-hidden',!back);
+  f.classList.remove('lift');void f.offsetWidth;f.classList.add('lift')};
+document.querySelectorAll('#gridm .flip').forEach(f=>{
+  f.addEventListener('click',e=>{if(e.target.closest('a'))return;flipTo(f,!f.classList.contains('on'))});
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipTo(f,!f.classList.contains('on'))}});
+  f.addEventListener('animationend',()=>f.classList.remove('lift'));
+});
 
 
 
@@ -289,7 +325,12 @@ const showStep=i=>{if(i===curStep)return;curStep=i;stepBtns.forEach((b,j)=>b.set
     swapT=setTimeout(()=>{stepInfo.style.height=''},450)},220)};
 stepBtns.forEach((b,i)=>b.addEventListener('click',()=>showStep(i)));
 showStep(0);
-stepInfo.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.querySelector(a.getAttribute('href'));if(!c)return;c.classList.remove('hl');void c.offsetWidth;c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),1800)});
+// Links aus der Detailbox: zur Karte springen; mobil die Karteikarte auf die richtige Seite drehen
+const mobile=matchMedia('(max-width:640px)');
+stepInfo.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);let c=document.getElementById(id);
+  if(mobile.matches){const m=document.querySelector(`#gridm [data-id="${id}"]`);if(!m)return;e.preventDefault();const f=m.closest('.flip');
+    c=f||m;c.scrollIntoView({behavior:'smooth',block:'center'});if(f)setTimeout(()=>flipTo(f,m.classList.contains('back')),450);history.replaceState(null,'','#'+id)}
+  if(!c)return;c.classList.remove('hl');void c.offsetWidth;c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),1800)});
 
 const svg=document.getElementById('wave');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
