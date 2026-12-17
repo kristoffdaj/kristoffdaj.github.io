@@ -115,7 +115,6 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 <section id="work"><div class="wrap">
   <div class="head">
     <div><h2>One toolkit. One workflow.</h2></div>
-    <p class="lead" style="max-width:44ch;margin:0">Built for real product work and in use day to day. Shown here generically, without project names or client data.</p>
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -149,7 +148,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
   <div class="dd">
     <div>
       <h3 style="font-size:20px;margin-bottom:8px">The problem</h3>
-      <p class="lead" style="margin-top:0">Requirements arrive inconsistent, incomplete and written in many styles. Manual review is slow and error-prone, especially in complex enterprise environments with many stakeholders.</p>
+      <p class="lead" style="margin-top:0">Requirements arrive inconsistent, incomplete and written in many styles. Manual review is slow and error-prone.</p>
       <h3 style="font-size:20px;margin:30px 0 0">Example workflow</h3>
       <div class="steps">
         <div><b>1 · Input</b><span>Jira issues and Confluence pages via API, documents or plain text</span></div>
@@ -212,7 +211,7 @@ check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5
 code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
 hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>'
 };
-const flow=[['search','Discover','Ask questions across project knowledge'],['note','Capture','Turn meetings and research into insights'],['list','Specify','Extract and score requirements'],['check','Validate','Audit interfaces and specifications'],['code','Build','Translate prototypes into production code'],['hub','Orchestrate','Connect, monitor and improve it all']];
+const flow=[['search','Discover','Ask questions across project knowledge'],['note','Capture','Turn meetings and research into insights'],['list','Specify','Extract and score requirements'],['check','Validate','Audit interfaces and specifications'],['code','Build','Translate prototypes into production code'],['hub','Orchestrate','Connect and monitor the tools']];
 document.getElementById('flow').innerHTML=flow.map(f=>`<div class="step"><div class="ic"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
 
 const ln=w=>`<i style="width:${w}%"></i>`;
