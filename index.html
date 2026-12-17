@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kristoff — AI-assisted product development</title>
-<meta name="claude:search" content="Personal portfolio website for an AI-assisted product development and business engineering practitioner. Visitors scroll through a connected tool workflow, nine capability cards with abstract interface previews, a deep dive into one requirements quality tool, working principles and skills. Monochrome black and white look with flowing line waves, similar to a minimal studio landing page.">
+<title>Kristoff Daj — AI-assisted product development</title>
+<meta name="description" content="Business Engineer for digital products. AI tools for requirements, research and validation, and how they work together.">
+<meta name="claude:search" content="Personal portfolio of Kristoff Daj, Business Engineer. A clickable six-step product workflow, capability cards that flip like index cards, a requirements quality tool walkthrough and a short about section. Monochrome black and white with flowing line waves.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kristoffdaj.github.io/">
+<meta property="og:title" content="Kristoff Daj — AI-assisted product development">
+<meta property="og:description" content="AI tools for requirements, research and validation, and how they work together.">
+<meta property="og:image" content="https://kristoffdaj.github.io/linkedin-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="AI-assisted product development and business engineering, with a requirement quality score card">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +51,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 @media(max-width:720px){nav{display:none}}
 </style>
 <header><div class="wrap">
-  <nav><a href="#system">System</a><a href="#work">Capabilities</a><a href="#deep">Deep dive</a></nav>
+  <nav><a href="#system">System</a><a href="#work">Capabilities</a><a href="#deep">Deep dive</a><a href="#about">About</a></nav>
   <a class="btn p" href="https://www.linkedin.com/in/kristoff-daj-516140197/" target="_blank" rel="noopener">Get in touch</a>
 </div></header>
 
@@ -60,6 +72,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{height:300px;margin-top:-10px}#wave{inset:-20px -24px;width:calc(100% + 48px);height:calc(100% + 40px)}.float{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(320px,100%)}}
 </style>
+<main>
 <section class="hero" id="top"><div class="wrap">
   <div>
     <h1>AI-assisted product development&nbsp;&amp; business engineering</h1>
@@ -143,7 +156,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .flip{display:grid;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:16px;outline:none}
 .flip-in{height:100%}
 @media(hover:hover){.flip:hover .face{box-shadow:0 14px 34px rgba(0,0,0,.08)}}
-.flip:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.flip .turn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .flip-in{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
 .flip.on .flip-in{transform:rotateY(180deg)}
 .flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;transition:box-shadow .9s}
@@ -157,7 +170,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .flip.lift .face{box-shadow:0 22px 44px rgba(0,0,0,.16)}
 @keyframes lift{0%{transform:none}45%{transform:translateY(-8px) scale(1.035)}100%{transform:none}}
 .flip .face{padding-bottom:46px}
-.flip .turn{position:absolute;bottom:16px;right:18px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.flip .turn{position:absolute;bottom:10px;right:12px;padding:6px;margin:0;background:none;border:0;border-radius:8px;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
 .flip .turn i{width:6px;height:6px;border-radius:50%;border:1px solid var(--mut)}
 .flip .turn i.on{background:var(--ink);border-color:var(--ink)}
 .flip .turn svg{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -230,6 +243,23 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 </div></section>
 
 <style>
+#about .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 64px;align-items:start}
+#about .role{color:var(--mut);font-size:17px;margin-top:10px}
+#about .txt p{font-size:18px;line-height:1.6;margin:0;max-width:56ch}
+#about .txt p+p{margin-top:14px}
+@media(max-width:860px){#about .ab{grid-template-columns:1fr}#about .txt p{font-size:17px}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="ab">
+    <div><h2>Kristoff Daj</h2><div class="role">Business Engineer</div></div>
+    <div class="txt">
+      <p>I like taking an idea that's still a bit fuzzy and turning it into something people can click through and try. That's most of my work: prototypes, clear requirements, and staying with it until it's live.</p>
+      <p>I also build AI tools that do the boring parts, so there's more time for the interesting ones.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
 .end{padding:24px 0 88px}
 .box{background:#0b0b0c;color:#f2f2f2;border-radius:20px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
 .box h2{max-width:18ch}
@@ -245,6 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="btn" href="https://www.linkedin.com/in/kristoff-daj-516140197/" target="_blank" rel="noopener">Get in touch on LinkedIn</a>
   </div>
 </div></section>
+</main>
 <footer><div class="wrap"><span>© 2026 Kristoff Daj</span></div></footer>
 
 <script>
@@ -293,15 +324,14 @@ const cardInner=c=>`<div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}<
 const byName=n=>cards.find(c=>c[0]===n);
 const pairs=[['Requirements intelligence','Specification review'],['Research synthesis','Interface & accessibility audit'],['Interactive prototypes','Prototype to production code'],['Knowledge assistant','Secure integration core'],['Shared requirements knowledge','Knowledge graph']];
 const turnIco='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>';
-const face=(c,side)=>`<article class="card face ${side}" data-id="${slug(c[0])}"${side==='back'?' aria-hidden="true"':''}>${cardInner(c)}<span class="turn" aria-hidden="true"><i class="${side==='front'?'on':''}"></i><i class="${side==='back'?'on':''}"></i>${turnIco}</span></article>`;
-document.getElementById('gridm').innerHTML=pairs.map(([a,b],i)=>`<div class="flip${i===4?' m-only':''}" role="button" tabindex="0" aria-pressed="false" aria-label="${a}. Flip to show ${b}"><div class="flip-in">${face(byName(a),'front')}${face(byName(b),'back')}</div></div>`).join('')
+const face=(c,side,other)=>`<article class="card face ${side}" data-id="${slug(c[0])}"${side==='back'?' inert':''}>${cardInner(c)}<button type="button" class="turn" aria-label="Flip card to show ${other}"><i class="${side==='front'?'on':''}"></i><i class="${side==='back'?'on':''}"></i>${turnIco}</button></article>`;
+document.getElementById('gridm').innerHTML=pairs.map(([a,b],i)=>`<div class="flip${i===4?' m-only':''}"><div class="flip-in">${face(byName(a),'front',b)}${face(byName(b),'back',a)}</div></div>`).join('')
   +cards.filter(c=>c[5]).map(c=>`<article class="card wide d-only" data-id="${slug(c[0])}">${cardInner(c)}</article>`).join('');
-const flipTo=(f,back)=>{if(f.classList.contains('on')===back)return;f.classList.toggle('on',back);f.setAttribute('aria-pressed',back);
-  const [fr,bk]=f.querySelectorAll('.face');fr.setAttribute('aria-hidden',back);bk.setAttribute('aria-hidden',!back);
+const flipTo=(f,back)=>{if(f.classList.contains('on')===back)return;f.classList.toggle('on',back);
+  const [fr,bk]=f.querySelectorAll('.face');const hadFocus=f.contains(document.activeElement);fr.inert=back;bk.inert=!back;if(hadFocus)(back?bk:fr).querySelector('.turn').focus({preventScroll:true});
   f.classList.remove('lift');void f.offsetWidth;f.classList.add('lift')};
 document.querySelectorAll('#gridm .flip').forEach(f=>{
   f.addEventListener('click',e=>{if(e.target.closest('a'))return;flipTo(f,!f.classList.contains('on'))});
-  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipTo(f,!f.classList.contains('on'))}});
   f.addEventListener('animationend',()=>f.classList.remove('lift'));
 });
 
