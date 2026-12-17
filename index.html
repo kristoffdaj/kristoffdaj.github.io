@@ -96,10 +96,9 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .step:not(:last-child)::after{content:"";position:absolute;top:36px;left:calc(50% + 40px);right:calc(-50% + 34px);border-top:1px dashed var(--line)}
 .step b{display:block;font-size:15px}
 .step span{font-size:13px;color:var(--mut);display:block;max-width:22ch;margin:4px auto 0}
-.flow.anim .step{opacity:.25;transition:opacity .5s calc(var(--i)*.35s)}
-.flow.anim .ic{transform:scale(.88);transition:transform .5s calc(var(--i)*.35s) cubic-bezier(.3,1.6,.5,1)}
-.flow.anim .step::after{transform:scaleX(0);transform-origin:left;transition:transform .4s calc(var(--i)*.35s + .25s) ease-out}
-.flow.anim.run .step{opacity:1}.flow.anim.run .ic{transform:none}.flow.anim.run .step::after{transform:none}
+.flow.anim .step{opacity:calc(.25 + .75*var(--p,0))}
+.flow.anim .ic{transform:scale(calc(.86 + .14*var(--p,0)))}
+.flow.anim .step::after{transform:scaleX(var(--l,0));transform-origin:left}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.step::after{display:none}}
 </style>
 <section id="system" style="border-top:1px solid var(--line)"><div class="wrap">
@@ -160,9 +159,8 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .pipe em{font-style:normal;color:#a2a4a9}
 .pipe b{font-weight:400}
 @media(max-width:640px){.pipe{flex-direction:column;align-items:flex-start}.pipe b{transform:rotate(90deg);margin-left:14px}}
-.app.anim .meter i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.3,1)}
-.app.anim .fd{opacity:0;transform:translateY(6px);transition:opacity .4s calc(1.2s + var(--i)*.3s),transform .4s calc(1.2s + var(--i)*.3s)}
-.app.anim.run .meter i,.app.anim.run .fd{opacity:1;transform:none}
+.app.anim .meter i{transform:scaleX(var(--q,0));transform-origin:left}
+.app.anim .fd{opacity:var(--f,0);transform:translateY(calc((1 - var(--f,0))*10px))}
 @media(max-width:900px){.dd{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.body{grid-template-columns:1fr}.side{display:none}}
 </style>
 <section id="deep"><div class="wrap">
@@ -289,20 +287,29 @@ let ph=0;
 const draw=()=>{const w=svg.clientWidth||600,h=svg.clientHeight||500;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let out='';for(let k=0;k<46;k++){let d='';const off=k/46;for(let x=0;x<=w;x+=8){const t=x/w;const y=h*(.5+.28*Math.sin(t*Math.PI*1.6+off*2.2+ph)*Math.cos(off*Math.PI*.9+t*1.3+ph*.5)+(.18-off*.36)*Math.sin(t*Math.PI));d+=(x?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}out+=`<path d="${d}"/>`}svg.innerHTML=out};
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
-// Wellen fliessen beim Scrollen mit, solange der Hero sichtbar ist
+// Scrollgekoppelte Effekte: Fortschritt folgt der Scrollposition in beide Richtungen,
+// weich nachgeführt (Lerp), damit es auch bei ruckigem Scrollen fliessend wirkt
 if(!still){
-  const hero=document.querySelector('.hero');let queued=false;
-  addEventListener('scroll',()=>{if(queued||scrollY>hero.offsetHeight)return;queued=true;requestAnimationFrame(()=>{ph=scrollY*.004;draw();queued=false})},{passive:true});
-}
-
-// Ablauf und Deep-dive-Beispiel laufen einmal ab, wenn sie ins Bild kommen
-const flowEl=document.getElementById('flow'),app=document.getElementById('ddapp'),score=document.getElementById('ddscore');
-if(!still&&'IntersectionObserver' in window){
-  app.querySelectorAll('.fd').forEach((e,i)=>e.style.setProperty('--i',i));
-  flowEl.classList.add('anim');app.classList.add('anim');score.textContent='0';
-  const count=()=>{const t0=performance.now(),end=78;const tick=n=>{const p=Math.min((n-t0)/1200,1);score.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('run');if(e.target===app)count();io.unobserve(e.target)}),{threshold:.4});
-  io.observe(flowEl);io.observe(app);
+  const hero=document.querySelector('.hero'),flowEl=document.getElementById('flow'),app=document.getElementById('ddapp'),score=document.getElementById('ddscore');
+  const steps=[...flowEl.querySelectorAll('.step')],fds=[...app.querySelectorAll('.fd')];
+  flowEl.classList.add('anim');app.classList.add('anim');
+  const cl=v=>v<0?0:v>1?1:v;
+  // 0, wenn die Oberkante des Elements bei a·Viewport steht, 1 bei b·Viewport
+  const prog=(el,a,b)=>{const t=el.getBoundingClientRect().top,vh=innerHeight;return cl((vh*a-t)/(vh*(a-b)))};
+  const target=()=>({ph:Math.min(scrollY,hero.offsetHeight)*.003,f:prog(flowEl,.95,.4),a:prog(app,.95,.25)});
+  let cur=target(),run=false,lastPh=null;
+  const apply=()=>{
+    if(cur.ph!==lastPh){ph=cur.ph;draw();lastPh=cur.ph}
+    steps.forEach((s,i)=>{s.style.setProperty('--p',cl((cur.f-i*.11)/.35).toFixed(3));s.style.setProperty('--l',cl((cur.f-i*.11-.2)/.3).toFixed(3))});
+    const q=cl(cur.a/.55);app.style.setProperty('--q',q.toFixed(3));score.textContent=Math.round(78*q);
+    fds.forEach((e,i)=>e.style.setProperty('--f',cl((cur.a-.45-i*.12)/.18).toFixed(3)));
+  };
+  const tick=()=>{const t=target();let moving=false;
+    for(const k in t){const d=t[k]-cur[k];if(Math.abs(d)>.0005){cur[k]+=d*.09;moving=true}else cur[k]=t[k]}
+    apply();if(moving)requestAnimationFrame(tick);else run=false};
+  const kick=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+  apply();
 }
 }
 </script>
