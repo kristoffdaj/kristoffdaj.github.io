@@ -79,25 +79,33 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 
 <style>
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:44px;counter-reset:s}
-.step{position:relative;text-align:center;background:none;border:0;padding:6px 4px 10px;font:inherit;color:inherit;cursor:pointer;border-radius:14px}
-.step:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.step .ic{width:60px;height:60px;margin:0 auto 12px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;background:var(--soft);transition:border-color .2s,background .2s}
-.step .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
-.step:hover .ic{border-color:var(--ink)}
-.step[aria-pressed=true] .ic{background:var(--ink);border-color:var(--ink)}.step[aria-pressed=true] .ic svg{stroke:var(--acci)}
-.stepinfo{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:start}
+@property --lift{syntax:'<length>';inherits:true;initial-value:0px}
+.step{position:relative;text-align:center;background:none;border:0;padding:6px 4px 10px;font:inherit;color:inherit;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent;--lift:0px;transition:--lift .35s cubic-bezier(.2,.7,.3,1)}
+.step:focus{outline:none}
+.step:focus-visible .ic{outline:2px solid var(--ink);outline-offset:3px}
+.step .ic{width:60px;height:60px;margin:0 auto 12px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;background:var(--soft);transform:translateY(var(--lift));transition:border-color .35s,background .35s,box-shadow .35s}
+.step .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step b{position:relative}
+.step b::after{content:"";position:absolute;left:50%;bottom:-5px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+@media(hover:hover){.step:hover .ic{border-color:var(--mut)}}
+.step[aria-pressed=true]{--lift:-3px}
+.step[aria-pressed=true] .ic{border-color:var(--ink);background:var(--card);box-shadow:0 10px 24px rgba(0,0,0,.10)}
+.step[aria-pressed=true] b::after{transform:scaleX(1)}
+.stepinfo{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;overflow:hidden;transition:height .4s cubic-bezier(.2,.7,.3,1)}
+.si{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:start;transition:opacity .22s ease,transform .22s ease}
+.si.out{opacity:0;transform:translateY(6px)}
 .stepinfo h3{font-size:20px}
 .stepinfo p{margin:6px 0 0;color:var(--mut);font-size:15px}
 .stepinfo .rel{font-size:13px;color:var(--mut);margin-bottom:8px}
 .stepinfo .tags a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;transition:border-color .2s}
 .stepinfo .tags a:hover{border-color:var(--ink)}
 .card.hl{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:860px){.stepinfo{grid-template-columns:1fr;gap:16px}}
+@media(max-width:860px){.si{grid-template-columns:1fr;gap:16px}}
 .step:not(:last-child)::after{content:"";position:absolute;top:36px;left:calc(50% + 40px);right:calc(-50% + 34px);border-top:1px dashed var(--line)}
 .step b{display:block;font-size:15px}
 .step span{font-size:13px;color:var(--mut);display:block;max-width:22ch;margin:4px auto 0}
 .flow.anim .step{opacity:calc(.25 + .75*var(--p,0))}
-.flow.anim .ic{transform:scale(calc(.86 + .14*var(--p,0)))}
+.flow.anim .ic{transform:translateY(var(--lift)) scale(calc(.86 + .14*var(--p,0)))}
 .flow.anim .step::after{transform:scaleX(var(--l,0));transform-origin:left}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.step::after{display:none}}
 </style>
@@ -275,8 +283,18 @@ const info=[
 ['One secure core connects the tools to Jira, Confluence and AI, with permissions per tool and one shared knowledge base for all of them.',['Secure integration core','Shared requirements knowledge','Knowledge graph']]
 ];
 const stepBtns=[...document.querySelectorAll('#flow .step')],stepInfo=document.getElementById('stepinfo');
-const showStep=i=>{stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const [txt,rel]=info[i];
-  stepInfo.innerHTML=`<div><h3>${flow[i][1]}</h3><p>${txt}</p></div><div><div class="rel">Related capabilities</div><div class="tags">${rel.map(r=>`<a href="#${slug(r)}">${r}</a>`).join('')}</div></div>`};
+const stepHTML=i=>{const [txt,rel]=info[i];return `<div><h3>${flow[i][1]}</h3><p>${txt}</p></div><div><div class="rel">Related capabilities</div><div class="tags">${rel.map(r=>`<a href="#${slug(r)}">${r}</a>`).join('')}</div></div>`};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let curStep=-1,swapT=0;
+// Wechsel: alter Inhalt blendet aus, Box gleitet auf die neue Höhe, neuer Inhalt blendet ein
+const showStep=i=>{if(i===curStep)return;curStep=i;stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const si=stepInfo.querySelector('.si');
+  if(!si||reduce){stepInfo.innerHTML=`<div class="si">${stepHTML(i)}</div>`;return}
+  clearTimeout(swapT);si.classList.add('out');
+  swapT=setTimeout(()=>{const h0=stepInfo.offsetHeight;si.innerHTML=stepHTML(i);stepInfo.style.height='auto';const h1=stepInfo.offsetHeight;
+    si.classList.remove('out');if(h0===h1){stepInfo.style.height='';return}
+    stepInfo.style.height=h0+'px';void stepInfo.offsetHeight;stepInfo.style.height=h1+'px';
+    swapT=setTimeout(()=>{stepInfo.style.height=''},450)},220)};
 stepBtns.forEach((b,i)=>b.addEventListener('click',()=>showStep(i)));
 showStep(0);
 stepInfo.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=document.querySelector(a.getAttribute('href'));if(!c)return;c.classList.remove('hl');void c.offsetWidth;c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),1800)});
