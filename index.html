@@ -283,13 +283,12 @@ const slug=s=>'c-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 const cardInner=c=>`<div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div>`;
 document.getElementById('grid').innerHTML=cards.map(c=>`<article class="card${c[5]?' wide':''}" id="${slug(c[0])}">${cardInner(c)}</article>`).join('');
 
-// Mobil: thematische Paare als Karteikarten (Vorder- und Rückseite), die breiten Karten bleiben einzeln
+// Mobil: thematische Paare als Karteikarten (Vorder- und Rückseite)
 const byName=n=>cards.find(c=>c[0]===n);
-const pairs=[['Requirements intelligence','Specification review'],['Research synthesis','Interface & accessibility audit'],['Interactive prototypes','Prototype to production code'],['Knowledge assistant','Secure integration core']];
+const pairs=[['Requirements intelligence','Specification review'],['Research synthesis','Interface & accessibility audit'],['Interactive prototypes','Prototype to production code'],['Knowledge assistant','Secure integration core'],['Shared requirements knowledge','Knowledge graph']];
 const turnIco='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>';
 const face=(c,side)=>`<article class="card face ${side}" data-id="${slug(c[0])}"${side==='back'?' aria-hidden="true"':''}>${cardInner(c)}<span class="turn" aria-hidden="true"><i class="${side==='front'?'on':''}"></i><i class="${side==='back'?'on':''}"></i>${turnIco}</span></article>`;
-document.getElementById('gridm').innerHTML=pairs.map(([a,b])=>`<div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="${a}. Tap to show ${b}"><div class="flip-in">${face(byName(a),'front')}${face(byName(b),'back')}</div></div>`).join('')
-  +cards.filter(c=>c[5]).map(c=>`<article class="card" data-id="${slug(c[0])}">${cardInner(c)}</article>`).join('');
+document.getElementById('gridm').innerHTML=pairs.map(([a,b])=>`<div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="${a}. Tap to show ${b}"><div class="flip-in">${face(byName(a),'front')}${face(byName(b),'back')}</div></div>`).join('');
 const flipTo=(f,back)=>{if(f.classList.contains('on')===back)return;f.classList.toggle('on',back);f.setAttribute('aria-pressed',back);
   const [fr,bk]=f.querySelectorAll('.face');fr.setAttribute('aria-hidden',back);bk.setAttribute('aria-hidden',!back);
   f.classList.remove('lift');void f.offsetWidth;f.classList.add('lift')};
