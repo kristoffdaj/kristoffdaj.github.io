@@ -30,7 +30,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
 p,.lead,.tags,.stepinfo p,.card p{text-wrap:pretty}
-.k,.step span,.steps span,.side span,.chk,.fd,.float b{text-wrap:balance}
+.k,.step span,.steps span,.side span,.fd,.float b{text-wrap:balance}
 h2{font-size:clamp(28px,4vw,40px)}
 .lab{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px}
 .lead{color:var(--mut);max-width:62ch;margin:14px 0 0}
@@ -64,11 +64,18 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .art{position:relative;height:440px}
 #wave{position:absolute;inset:-40px -120px -40px -40px;width:calc(100% + 160px);height:calc(100% + 80px)}
 #wave path{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:.7}
-.float{position:absolute;right:6%;bottom:8%;width:min(300px,70%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:16px;font-size:13px}
+.float{position:absolute;right:6%;bottom:8%;width:min(320px,70%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:16px;font-size:13px}
 .float b{display:block;font-size:14px;margin-bottom:10px}
 .meter{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 12px}
 .meter i{display:block;height:100%;width:82%;background:var(--ok)}
-.chk{display:flex;gap:8px;align-items:center;padding:4px 0;color:var(--mut)}
+/* Weg einer Idee: Stationen mit Status-Punkt, verbunden durch eine Linie */
+.path{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.path li{display:grid;grid-template-columns:9px minmax(0,1fr);gap:0 12px;position:relative}
+.path li:not(:last-child)::before{content:"";position:absolute;left:4px;top:13px;bottom:-14px;border-left:1px solid var(--line)}
+.path .dot{margin-top:4px;position:relative}
+.path .dot.open{background:var(--card);border:1.5px solid var(--ink)}
+.path strong{font-size:13px}
+.path span:last-child{grid-column:2;color:var(--mut)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{height:300px;margin-top:-10px}#wave{inset:-20px -24px;width:calc(100% + 48px);height:calc(100% + 40px)}.float{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(320px,100%)}}
 </style>
@@ -83,12 +90,13 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
   <div class="art" aria-hidden="true">
     <svg id="wave"></svg>
     <div class="float">
-      <b>Requirement quality</b>
-      <span style="color:var(--mut)">Overall score</span> <strong>82 / 100</strong>
-      <div class="meter"><i></i></div>
-      <div class="chk"><span class="dot" style="background:var(--ok)"></span>Clear and testable</div>
-      <div class="chk"><span class="dot" style="background:var(--warn)"></span>Non-functional aspect missing</div>
-      <div class="chk"><span class="dot" style="background:var(--ok)"></span>Traced to use case and story</div>
+      <b>Replacement laptop request</b>
+      <ol class="path">
+        <li><span class="dot" style="background:var(--ok)"></span><strong>Idea</strong><span>Employees wait too long for a new laptop</span></li>
+        <li><span class="dot" style="background:var(--warn)"></span><strong>Requirements</strong><span>Clear and testable, one open question</span></li>
+        <li><span class="dot" style="background:var(--ok)"></span><strong>Prototype</strong><span>Clickable, tested with users</span></li>
+        <li><span class="dot open"></span><strong>Live</strong><span>In rollout</span></li>
+      </ol>
     </div>
   </div>
 </div></section>
