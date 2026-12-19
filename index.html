@@ -117,6 +117,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .flow.anim .ic{transform:translateY(var(--lift)) scale(calc(.86 + .14*var(--p,0)))}
 .flow.anim .step::after{transform:scaleX(var(--l,0));transform-origin:left}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.step::after{display:none}}
+@media(max-width:640px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}.step span{display:none}.step b{font-size:14px}.stepinfo{margin-top:20px;padding:18px 18px}}
 </style>
 <section id="system" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2>AI across the product lifecycle</h2>
@@ -329,15 +330,16 @@ const stepHTML=i=>{const [txt,rel]=info[i];return `<div><h3>${flow[i][1]}</h3><p
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let curStep=-1,swapT=0;
 // Wechsel: alter Inhalt blendet aus, Box gleitet auf die neue Höhe, neuer Inhalt blendet ein
-const showStep=i=>{if(i===curStep)return;curStep=i;stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+const reveal=h=>{const r=stepInfo.getBoundingClientRect(),over=r.top+h+16-innerHeight;if(over>0)scrollBy({top:Math.min(over,r.top-80),behavior:reduce?'auto':'smooth'})};
+const showStep=(i,user)=>{if(i===curStep)return;curStep=i;stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   const si=stepInfo.querySelector('.si');
-  if(!si||reduce){stepInfo.innerHTML=`<div class="si">${stepHTML(i)}</div>`;return}
+  if(!si||reduce){stepInfo.innerHTML=`<div class="si">${stepHTML(i)}</div>`;if(user)reveal(stepInfo.offsetHeight);return}
   clearTimeout(swapT);si.classList.add('out');
   swapT=setTimeout(()=>{const h0=stepInfo.offsetHeight;si.innerHTML=stepHTML(i);stepInfo.style.height='auto';const h1=stepInfo.offsetHeight;
-    si.classList.remove('out');if(h0===h1){stepInfo.style.height='';return}
+    si.classList.remove('out');if(user)reveal(h1);if(h0===h1){stepInfo.style.height='';return}
     stepInfo.style.height=h0+'px';void stepInfo.offsetHeight;stepInfo.style.height=h1+'px';
     swapT=setTimeout(()=>{stepInfo.style.height=''},450)},220)};
-stepBtns.forEach((b,i)=>b.addEventListener('click',()=>showStep(i)));
+stepBtns.forEach((b,i)=>b.addEventListener('click',()=>showStep(i,true)));
 showStep(0);
 // Links aus der Detailbox: zur sichtbaren Karte springen, Karteikarte auf die richtige Seite drehen
 stepInfo.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);
