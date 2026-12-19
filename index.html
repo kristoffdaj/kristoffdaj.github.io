@@ -120,7 +120,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 </style>
 <section id="system" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2>AI across the product lifecycle</h2>
-  <p class="lead">Every product goes through the same stages, from discovery to delivery. What changes is how the work inside each stage gets done. My tools take over the routine part: research notes become findings, requirements are checked for gaps and testability, specifications are reviewed before development starts. Every result links back to its source, and the decisions stay with people. Select a stage for details.</p>
+  <p class="lead">Every product goes through these stages. My tools take over the routine work in each one, link every result to its source and leave the decisions with people. Select a stage for details.</p>
   <div class="flow" id="flow" role="group" aria-label="Product journey steps"></div>
   <div class="stepinfo" id="stepinfo" aria-live="polite"></div>
 </div></section>
@@ -171,7 +171,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 </style>
 <section id="work"><div class="wrap">
   <div class="head">
-    <div><h2>From my product portfolio</h2></div>
+    <div><h2>From my product portfolio</h2><p class="lead">Tools I designed and built for requirements and product work. Click a card to flip it and see a second tool.</p></div>
   </div>
   <div class="grid" id="gridm"></div>
 </div></section>
@@ -238,10 +238,10 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 
 <style>
 .end{padding:24px 0 88px}
-.box{background:#0b0b0c;color:#f2f2f2;border-radius:20px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
+.box{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
 .box h2{max-width:18ch}
-.box p{color:#a2a4a9;max-width:52ch}
-.box .btn{border-color:#f2f2f2;background:#f2f2f2;color:#0b0b0c}
+.box p{color:var(--mut);max-width:52ch}
+.box .btn{background:var(--acc);color:var(--acci)}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -275,6 +275,7 @@ score:()=>`${ln(40)}<div style="font-size:16px;font-weight:700">78</div><div cla
 clusters:()=>`<svg viewBox="0 0 100 100" style="width:100%;height:100%">${[[30,35,18],[68,30,13],[55,70,20],[22,74,10]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${Array.from({length:26},(_,i)=>{const a=[[30,35,18],[68,30,13],[55,70,20],[22,74,10]][i%4];const r=a[2]*.7*Math.abs(Math.sin(i*7.1));const t=i*2.4;return `<circle cx="${a[0]+r*Math.cos(t)}" cy="${a[1]+r*Math.sin(t)}" r="2" fill="currentColor"/>`}).join('')}</svg>`,
 audit:()=>`<div class="blk" style="height:52px;position:relative"><span style="position:absolute;left:12%;top:20%;width:40%;height:40%;border:1.5px solid var(--bad);border-radius:4px"></span><span style="position:absolute;right:10%;bottom:14%;width:24%;height:30%;border:1.5px solid var(--warn);border-radius:4px"></span></div>${ln(80)}${ln(60)}${ln(70)}`,
 spec:()=>`${ln(45)}${[1,2,3].map(i=>`<div class="row"><span style="font-size:9px;color:var(--mut)">${i}.</span>${ln(55+i*10)}</div>`).join('')}<div class="row"><span class="dot" style="background:var(--warn)"></span>${ln(50)}</div>${ln(65)}`,
+assist:()=>`<div class="blk" style="align-self:flex-end;width:60%;height:14px;background:var(--ink)"></div><div style="display:grid;gap:4px;width:85%">${ln(90)}${ln(70)}</div><div class="row">${[1,2].map(()=>`<span style="border:1px solid var(--line);border-radius:6px;padding:3px 5px;width:36px"><i style="height:4px"></i></span>`).join('')}</div><div class="row" style="margin-top:auto"><span class="blk" style="flex:1;height:24px"></span><span class="blk" style="flex:1;height:24px;border-color:var(--ink)"></span></div>`,
 chat:()=>`<div class="blk" style="align-self:flex-end;width:65%;height:16px;background:var(--ink)"></div><div class="blk" style="width:80%;height:30px"></div><div class="blk" style="align-self:flex-end;width:50%;height:16px;background:var(--ink)"></div><div class="blk" style="width:70%;height:22px"></div>`,
 minutes:()=>`${ln(50)}<div class="row"><span class="blk" style="width:28px;height:28px;border-radius:50%"></span><div style="flex:1;display:grid;gap:4px">${ln(90)}${ln(70)}</div></div>${[1,2,3].map(()=>`<div class="row"><span class="blk" style="width:9px;height:9px"></span>${ln(65)}</div>`).join('')}`,
 form:()=>`${ln(55)}${[1,2].map(()=>`<div class="blk" style="height:16px"></div>`).join('')}<div class="row">${['','',''].map((x,i)=>`<span class="blk" style="flex:1;height:14px;${i==0?'background:var(--ink)':''}"></span>`).join('')}</div>${ln(40)}`,
@@ -283,16 +284,16 @@ core:()=>`<div style="flex:1;display:grid;grid-template-columns:1fr auto 1fr;ali
 rag:()=>`<div class="row"><span class="blk" style="flex:1;height:14px"></span><span class="blk" style="width:14px;height:14px;background:var(--ink)"></span></div>${[90,80,0,0].map((w,i)=>`<div class="row"><span style="width:3px;height:18px;border-radius:2px;background:${w?'var(--ink)':'var(--line)'}"></span><div style="flex:1;display:grid;gap:4px">${ln(w||55+i*8)}${ln((w||60)-25)}</div></div>`).join('')}`
 };
 const cards=[
-['Requirements management engine','Capture · score · trace','Manages requirements from documents, Jira and Confluence in one place. It removes duplicates, scores each requirement for clarity and testability, and links it to its use cases and stories.',['Jira & Confluence API','BM25','LLM'],'score'],
-['Research synthesis','Interviews · user tests · workshops','Codes qualitative data against a codebook, clusters the findings and measures saturation. Each finding links back to the quote it came from.',['NLP','Clustering','Inter-rater'],'clusters'],
-['Interface & accessibility audit','UX · UI · WCAG 2.1','Runs screens through several vision models, merges duplicate findings and ranks the rest by severity, ready to go into tickets.',['Vision LLM','Scoring','Export'],'audit'],
-['Use case review','Structure · completeness','Checks use cases against established writing rules and flags missing steps, actors and extensions before development picks them up.',['Rule checks','Confluence API'],'spec'],
-['Project-internal AI assistant','Confluence · Jira · requirements','Answers questions from Confluence spaces, the requirements base and live Jira, with a source for every answer. It shows proposed changes as before/after cards and writes them only after approval.',['RAG','MCP','Jira read-only'],'chat'],
-['Code conversion engine','Prototype → framework code','Reads the target repository, learns its conventions and converts prototype components into framework code. An 11-point merge gate checks every result before it can be merged.',['AST','Code LLM','Quality gate'],'code'],
-['Integration gateway','Jira · Confluence · AI models','The only route from the tools to external systems. Each tool gets its own permissions, credentials stay in the gateway\'s keychain, and every write needs a click and leaves a version comment.',['Desktop app','Permissions','Keychain'],'core'],
+['Requirements management engine','Capture · score · trace','Manages requirements from documents, Jira and Confluence in one place. It removes duplicates, scores clarity and testability, and links each requirement to its use cases and stories.',['Jira & Confluence API','LLM'],'score'],
+['Research synthesis','Interviews · user tests · workshops','Codes qualitative data against a codebook and clusters the findings. Each finding links back to the quote it came from.',['NLP','Clustering'],'clusters'],
+['Interface & accessibility audit','UX · UI · WCAG 2.1','Checks screens with several vision models and merges their findings into one ranked list. Each finding is ready to become a ticket.',['Vision LLM','Scoring'],'audit'],
+['Use case review','Structure · completeness','Checks use cases against established writing rules. It flags missing steps, actors and extensions before development picks them up.',['Rule checks','Confluence API'],'spec'],
+['Project-internal AI assistant','Confluence · Jira · requirements','Answers questions from Confluence, Jira and the requirements base, with a source for every answer. It writes changes only after you approve them.',['RAG','MCP'],'assist'],
+['Code conversion engine','Prototype → framework code','Learns the conventions of the target repository and converts prototype components into framework code. An 11-point merge gate checks every result.',['AST','Code LLM'],'code'],
+['Integration gateway','One route to external systems','Connects the tools to Jira, Confluence and AI models. Each tool gets its own permissions, and every write needs a click.',['Desktop app','Permissions'],'core'],
 ['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with a built-in AI assistant. Users test them before anyone writes production code.',['Figma Make','React'],'chat'],
-['Requirements MCP server','One interface for all tools','Gives the assistant and every tool access to the team\'s requirements through the Model Context Protocol, so they all work from the same source.',['MCP','Retrieval'],'list',true],
-['Knowledge RAG','Requirements · use cases · sources','Indexes requirements, use cases, stories and their sources and retrieves the passages that matter for each question. The assistant and the tools answer from the project\'s own material and cite it.',['RAG','Retrieval'],'rag',true]
+['Requirements MCP server','One interface for all tools','Gives the assistant and every tool access to the team\'s requirements through one standard interface, so they all work from the same source.',['MCP','Retrieval'],'list',true],
+['Knowledge RAG','Requirements · use cases · sources','Indexes requirements, use cases, stories and their sources and finds the passages that matter for each question. Every answer cites the material it comes from.',['RAG','Retrieval'],'rag',true]
 ];
 const slug=s=>'c-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 const cardInner=c=>`<div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div>`;
