@@ -265,7 +265,7 @@ check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5
 code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
 hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>'
 };
-const flow=[['search','Discover','Ask questions across project knowledge'],['note','Capture','Turn meetings and research into insights'],['list','Specify','Extract and score requirements'],['check','Validate','Audit interfaces and specifications'],['code','Build','Translate prototypes into production code'],['hub','Orchestrate','Connect and monitor the tools']];
+const flow=[['search','Discover','Ask questions across project knowledge'],['note','Capture','Turn meetings and research into insights'],['list','Specify','Extract and score requirements'],['check','Validate','Audit interfaces and specifications'],['code','Build','Convert prototypes into framework code'],['hub','Orchestrate','Connect and monitor the tools']];
 document.getElementById('flow').innerHTML=flow.map((f,i)=>`<button type="button" class="step" style="--i:${i}" aria-pressed="false" aria-controls="stepinfo"><div class="ic"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><b>${f[1]}</b><span>${f[2]}</span></button>`).join('');
 
 const ln=w=>`<i style="width:${w}%"></i>`;
@@ -283,23 +283,23 @@ core:()=>`<div style="flex:1;display:grid;grid-template-columns:1fr auto 1fr;ali
 graph:()=>{const p=[[20,25],[50,18],[80,30],[30,60],[65,62],[50,88],[85,80]];const e=[[0,1],[1,2],[0,3],[1,4],[3,4],[4,5],[4,6],[2,6]];return `<svg viewBox="0 0 100 100" style="width:100%;height:100%">${e.map(x=>`<line x1="${p[x[0]][0]}" y1="${p[x[0]][1]}" x2="${p[x[1]][0]}" y2="${p[x[1]][1]}" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${p.map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${i==4?7:4.5}" fill="${i==4?'currentColor':'var(--bg)'}" stroke="currentColor"/>`).join('')}</svg>`}
 };
 const cards=[
-['Requirements intelligence','Extract · score · trace','Pulls requirements from documents, Jira and Confluence, removes duplicates, checks clarity and testability, and links them to use cases and stories.',['Jira & Confluence API','BM25','LLM'],'score'],
-['Research synthesis','Interviews · user tests · workshops','Codes qualitative data against a codebook, clusters findings and measures saturation. Every finding stays traceable to its quote.',['NLP','Clustering','Inter-rater'],'clusters'],
-['Interface & accessibility audit','UX · UI · WCAG 2.1','Analyses screens with several vision models, merges duplicate findings and returns a weighted, prioritised list ready for tickets.',['Vision LLM','Scoring','Export'],'audit'],
-['Specification review','Use cases · structure','Checks use cases against established writing rules and flags missing steps, actors and extensions before they reach development.',['Rule checks','Confluence API'],'spec'],
-['Knowledge assistant','Confluence · Jira · requirements','Answers questions from Confluence spaces, the requirements base and live Jira, always with sources. Proposed changes appear as before/after cards and are written only after approval.',['RAG','MCP','Jira read-only'],'chat'],
-['Prototype to production code','Rapid prototype → framework','Inventories the target repository, learns its conventions and translates prototype components into mergeable framework code behind an 11-point merge gate.',['AST','Code LLM','Quality gate'],'code'],
-['Secure integration core','One gateway to Jira, Confluence and AI','The only path from the tools to external systems. Permissions per tool, credentials only in the core keychain, every write on click with a version comment.',['Desktop app','Permissions','Keychain'],'core'],
-['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with an embedded AI assistant, used for usability tests before any development effort.',['Figma Make','React'],'chat'],
-['Shared requirements knowledge','MCP server','Makes a team\'s requirements knowledge available to the assistant and all tools through one standard interface, so every answer draws on the same source.',['MCP','Retrieval'],'list',true],
-['Knowledge graph','Requirements · use cases · sources','Connects requirements, use cases, stories and their sources in one graph, so dependencies, gaps and the impact of a change become visible.',['Graph','Traceability'],'graph',true]
+['Requirements management engine','Capture · score · trace','Manages requirements from documents, Jira and Confluence in one place. It removes duplicates, scores each requirement for clarity and testability, and links it to its use cases and stories.',['Jira & Confluence API','BM25','LLM'],'score'],
+['Research synthesis','Interviews · user tests · workshops','Codes qualitative data against a codebook, clusters the findings and measures saturation. Each finding links back to the quote it came from.',['NLP','Clustering','Inter-rater'],'clusters'],
+['Interface & accessibility audit','UX · UI · WCAG 2.1','Runs screens through several vision models, merges duplicate findings and ranks the rest by severity, ready to go into tickets.',['Vision LLM','Scoring','Export'],'audit'],
+['Use case review','Structure · completeness','Checks use cases against established writing rules and flags missing steps, actors and extensions before development picks them up.',['Rule checks','Confluence API'],'spec'],
+['Project knowledge assistant','Confluence · Jira · requirements','Answers questions from Confluence spaces, the requirements base and live Jira, with a source for every answer. It shows proposed changes as before/after cards and writes them only after approval.',['RAG','MCP','Jira read-only'],'chat'],
+['Code conversion engine','Prototype → framework code','Reads the target repository, learns its conventions and converts prototype components into framework code. An 11-point merge gate checks every result before it can be merged.',['AST','Code LLM','Quality gate'],'code'],
+['Integration gateway','Jira · Confluence · AI models','The only route from the tools to external systems. Each tool gets its own permissions, credentials stay in the gateway\'s keychain, and every write needs a click and leaves a version comment.',['Desktop app','Permissions','Keychain'],'core'],
+['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with a built-in AI assistant. Users test them before anyone writes production code.',['Figma Make','React'],'chat'],
+['Requirements knowledge server','MCP server','Gives the assistant and every tool access to the team\'s requirements knowledge through one standard interface, so they all answer from the same source.',['MCP','Retrieval'],'list',true],
+['Traceability graph','Requirements · use cases · sources','Links requirements, use cases, stories and their sources in one graph. Dependencies, gaps and the impact of a change show up before anyone touches the backlog.',['Graph','Traceability'],'graph',true]
 ];
 const slug=s=>'c-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 const cardInner=c=>`<div><h3>${c[0]}</h3><div class="k">${c[1]}</div><p>${c[2]}</p><div class="tags">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mini" aria-hidden="true" style="color:var(--ink)">${M[c[4]]()}</div>`;
 // Thematische Paare als Karteikarten (Vorder- und Rückseite).
 // Desktop/Tablet: 4 Karteikarten + 2 breite Karten; mobil: 5 Karteikarten (das fünfte Paar sind die breiten Karten)
 const byName=n=>cards.find(c=>c[0]===n);
-const pairs=[['Requirements intelligence','Specification review'],['Research synthesis','Interface & accessibility audit'],['Interactive prototypes','Prototype to production code'],['Knowledge assistant','Secure integration core'],['Shared requirements knowledge','Knowledge graph']];
+const pairs=[['Requirements management engine','Use case review'],['Research synthesis','Interface & accessibility audit'],['Interactive prototypes','Code conversion engine'],['Project knowledge assistant','Integration gateway'],['Requirements knowledge server','Traceability graph']];
 const turnIco='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>';
 const face=(c,side,other)=>`<article class="card face ${side}" data-id="${slug(c[0])}"${side==='back'?' inert':''}>${cardInner(c)}<button type="button" class="turn" aria-label="Flip card to show ${other}"><i class="${side==='front'?'on':''}"></i><i class="${side==='back'?'on':''}"></i>${turnIco}</button></article>`;
 document.getElementById('gridm').innerHTML=pairs.map(([a,b],i)=>`<div class="flip${i===4?' m-only':''}"><div class="flip-in">${face(byName(a),'front',b)}${face(byName(b),'back',a)}</div></div>`).join('')
@@ -316,12 +316,12 @@ document.querySelectorAll('#gridm .flip').forEach(f=>{
 
 // Schritte im Ablauf: Klick zeigt Details und verwandte Karten
 const info=[
-['Ask questions across Confluence, Jira and the requirements base and get answers that always point to their sources.',['Knowledge assistant','Shared requirements knowledge','Knowledge graph']],
+['Ask questions across Confluence, Jira and the requirements base and get answers that always point to their sources.',['Project knowledge assistant','Requirements knowledge server','Traceability graph']],
 ['Interviews, user tests and workshops are coded and clustered into findings that stay traceable to the original quote.',['Research synthesis']],
-['Requirements are pulled from documents, Jira and Confluence, deduplicated, scored for clarity and testability, and linked to use cases and stories.',['Requirements intelligence','Specification review']],
-['Use cases, screens and clickable prototypes are checked before development starts, so gaps surface while they are still cheap to fix.',['Specification review','Interface & accessibility audit','Interactive prototypes']],
-['Prototype components are translated into framework code that follows the target repository\'s conventions and passes a merge gate.',['Prototype to production code']],
-['One secure core connects the tools to Jira, Confluence and AI, with permissions per tool and one shared knowledge base for all of them.',['Secure integration core','Shared requirements knowledge','Knowledge graph']]
+['Requirements are pulled from documents, Jira and Confluence, deduplicated, scored for clarity and testability, and linked to use cases and stories.',['Requirements management engine','Use case review']],
+['Use cases, screens and clickable prototypes are checked before development starts, so gaps surface while they are still cheap to fix.',['Use case review','Interface & accessibility audit','Interactive prototypes']],
+['Prototype components are converted into framework code that follows the target repository\'s conventions and passes a merge gate.',['Code conversion engine']],
+['One gateway connects the tools to Jira, Confluence and AI, with permissions per tool and one shared knowledge base for all of them.',['Integration gateway','Requirements knowledge server','Traceability graph']]
 ];
 const stepBtns=[...document.querySelectorAll('#flow .step')],stepInfo=document.getElementById('stepinfo');
 const stepHTML=i=>{const [txt,rel]=info[i];return `<div><h3>${flow[i][1]}</h3><p>${txt}</p></div><div><div class="rel">Related capabilities</div><div class="tags">${rel.map(r=>`<a href="#${slug(r)}">${r}</a>`).join('')}</div></div>`};
