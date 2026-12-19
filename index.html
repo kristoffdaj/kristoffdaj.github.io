@@ -102,9 +102,11 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .step[aria-pressed=true] b::after{transform:scaleX(1)}
 .si-wrap{position:relative;margin-top:28px}
 .si-arrow{position:absolute;top:-7px;left:var(--ax,40px);width:14px;height:14px;margin-left:-7px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg);z-index:1;transition:left .35s cubic-bezier(.2,.7,.3,1)}
-.stepinfo{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;overflow:hidden;transition:height .4s cubic-bezier(.2,.7,.3,1)}
-.si{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:start;transition:opacity .22s ease,transform .22s ease}
-.si.out{opacity:0;transform:translateY(6px)}
+/* Alle Schritte liegen übereinander im selben Rasterfeld: die Box ist immer so hoch wie der längste */
+.stepinfo{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;display:grid}
+.si{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:start;transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+.si:not(.on){opacity:0;transform:translateY(6px);visibility:hidden}
+.si.on{transition-delay:.12s,.12s,0s}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stepinfo p{margin:0;color:light-dark(#2e3035,#d4d5d8);font-size:16px;line-height:1.6}
 .stepinfo .rel{font-size:13px;color:var(--mut);margin-bottom:8px}
@@ -129,7 +131,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
   <h2>AI across the product lifecycle</h2>
   <p class="lead">Every product goes through these six stages. For each one I've built tools that take over the routine work, so the time goes into decisions. Every result shows its source.</p>
   <div class="flow" id="flow" role="group" aria-label="Product journey steps"></div>
-  <div class="si-wrap"><span class="si-arrow" aria-hidden="true"></span><div class="stepinfo" id="stepinfo" aria-live="polite"></div></div>
+  <div class="si-wrap"><span class="si-arrow" aria-hidden="true"></span><div class="stepinfo" id="stepinfo"></div><p class="vh" id="silive" aria-live="polite"></p></div>
 </div></section>
 
 <style>
@@ -416,17 +418,14 @@ const siArrow=document.querySelector('.si-arrow');
 const placeArrow=()=>{const b=stepBtns[curStep];if(!b)return;const r=(b.querySelector('.ic')||b).getBoundingClientRect(),w=siArrow.parentElement.getBoundingClientRect();siArrow.style.setProperty('--ax',Math.round(r.left+r.width/2-w.left)+'px')};
 addEventListener('resize',placeArrow);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let curStep=-1,swapT=0;
-// Wechsel: alter Inhalt blendet aus, Box gleitet auf die neue Höhe, neuer Inhalt blendet ein
-const reveal=h=>{const r=stepInfo.getBoundingClientRect(),over=r.top+h+16-innerHeight;if(over>0)scrollBy({top:Math.min(over,r.top-80),behavior:reduce?'auto':'smooth'})};
+let curStep=-1;
+stepInfo.innerHTML=info.map((_,i)=>`<div class="si">${stepHTML(i)}</div>`).join('');
+const panels=[...stepInfo.children],live=document.getElementById('silive');
+// nach dem Antippen: Detailbox ins Bild holen, falls sie unten herausragt
+const reveal=()=>{const r=stepInfo.getBoundingClientRect(),over=r.bottom+16-innerHeight;if(over>0)scrollBy({top:Math.min(over,r.top-80),behavior:reduce?'auto':'smooth'})};
 const showStep=(i,user)=>{if(i===curStep)return;curStep=i;placeArrow();stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  const si=stepInfo.querySelector('.si');
-  if(!si||reduce){stepInfo.innerHTML=`<div class="si">${stepHTML(i)}</div>`;if(user)reveal(stepInfo.offsetHeight);return}
-  clearTimeout(swapT);si.classList.add('out');
-  swapT=setTimeout(()=>{const h0=stepInfo.offsetHeight;si.innerHTML=stepHTML(i);stepInfo.style.height='auto';const h1=stepInfo.offsetHeight;
-    si.classList.remove('out');if(user)reveal(h1);if(h0===h1){stepInfo.style.height='';return}
-    stepInfo.style.height=h0+'px';void stepInfo.offsetHeight;stepInfo.style.height=h1+'px';
-    swapT=setTimeout(()=>{stepInfo.style.height=''},450)},220)};
+  panels.forEach((el,j)=>{el.classList.toggle('on',i===j);el.inert=i!==j});
+  if(user){live.textContent=flow[i][1]+': '+info[i][0];reveal()}};
 stepBtns.forEach((b,i)=>b.addEventListener('click',()=>showStep(i,true)));
 showStep(0);
 // Links aus der Detailbox: zur sichtbaren Karte springen, Karteikarte auf die richtige Seite drehen
