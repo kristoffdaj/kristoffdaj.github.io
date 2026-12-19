@@ -137,13 +137,45 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
 .card h3{font-size:17px;letter-spacing:-.01em}
 .card .k{font-size:13px;color:var(--mut);margin:4px 0 10px}
-.card p{font-size:14px;color:var(--mut);margin:0}
+.card p{font-size:14px;color:light-dark(#2e3035,#d4d5d8);margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut)}
 .mini{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px;height:130px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
 .mini i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.mini>*{flex-shrink:0}
 .mini .row{display:flex;gap:5px;align-items:center}
 .mini .blk{border-radius:5px;background:var(--soft);border:1px solid var(--line)}
+/* Animationen in den Kartengrafiken; laufen nur, solange die Grafik im Bild ist (.vis per JS) */
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.mini svg *{transform-box:fill-box;transform-origin:center}
+.mi-in{animation:mi-in 7s var(--d,0s) infinite both}
+.mi-grow{transform-origin:left;animation:mi-grow 7s var(--d,0s) infinite both}
+.mi-num{--n:78;counter-reset:n var(--n);animation:mi-num 7s infinite both}
+.mi-num::after{content:counter(n)}
+.mi-gather{animation:mi-gather 6s var(--d,0s) infinite both}
+.mi-ring{animation:mi-ring 6s var(--d,0s) infinite both}
+.mi-scan{animation:mi-scan 1.75s ease-in-out infinite alternate}
+.mi-pulse{animation:mi-pulse 1.6s var(--d,0s) infinite both}
+.mi-beat{animation:mi-beat 2.4s infinite}
+.mi-move{animation:mi-move 2.4s var(--d,0s) infinite both}
+.mi-shuttle{animation:mi-shuttle 2.8s var(--d,0s) ease-in-out infinite both}
+.mi-ring2{animation:mi-ring2 2.8s infinite both}
+.mi-edge{stroke-opacity:.15;animation:mi-edge 3s var(--d,0s) infinite both}
+.mi-fire{animation:mi-fire 3s var(--d,0s) infinite both}
+.mini:not(.vis) *{animation-play-state:paused}
+@keyframes mi-in{0%{opacity:0;transform:translateY(4px)}10%,82%{opacity:1;transform:none}92%,100%{opacity:0}}
+@keyframes mi-grow{0%{transform:scaleX(0)}12%,82%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes mi-num{0%{--n:0}15%,82%{--n:78}92%,100%{--n:0}}
+@keyframes mi-gather{0%{transform:translate(var(--dx),var(--dy));opacity:.25}35%,80%{transform:none;opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:.25}}
+@keyframes mi-ring{0%,25%{opacity:0}45%,85%{opacity:1}100%{opacity:0}}
+@keyframes mi-scan{to{transform:translateY(48px)}}
+@keyframes mi-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes mi-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes mi-move{0%{transform:none;opacity:0}10%{opacity:1}70%{transform:translate(var(--dx),var(--dy));opacity:1}80%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes mi-shuttle{0%,10%{transform:none}45%,55%{transform:translate(var(--dx),var(--dy))}90%,100%{transform:none}}
+@keyframes mi-ring2{0%{transform:scale(.8);stroke-opacity:.5}100%{transform:scale(1.6);stroke-opacity:0}}
+@keyframes mi-edge{0%,100%{stroke-opacity:.12}25%,45%{stroke-opacity:.6}}
+@keyframes mi-fire{0%,100%{fill:var(--bg)}20%,55%{fill:currentColor}}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}.card,.card.wide{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:start}.card .mini,.card.wide .mini{order:-1;height:92px}}
 /* Je zwei Karten als Karteikarte, die sich beim Antippen umdreht */
 @media(min-width:641px){#gridm .m-only{display:none}}
@@ -270,19 +302,25 @@ const flow=[['search','Discover','Ask questions across project knowledge'],['not
 document.getElementById('flow').innerHTML=flow.map((f,i)=>`<button type="button" class="step" style="--i:${i}" aria-pressed="false" aria-controls="stepinfo"><div class="ic"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><b>${f[1]}</b><span>${f[2]}</span></button>`).join('');
 
 const ln=w=>`<i style="width:${w}%"></i>`;
+// Kartengrafiken; Klassen mi-* animieren sie (CSS), --d ist die Verzögerung je Element
+const d=s=>`--d:${s}s;`;
 const M={
-list:()=>[1,2,3,4,5].map((n,i)=>`<div class="row"><span class="blk" style="width:10px;height:10px;${i==1?'background:var(--ink)':''}"></span>${ln(50+((i*17)%40))}</div>`).join(''),
-score:()=>`${ln(40)}<div style="font-size:16px;font-weight:700">78</div><div class="meter" style="margin:0"><i style="width:78%"></i></div>${['ok','bad','warn'].map(c=>`<div class="row"><span class="dot" style="background:var(--${c})"></span>${ln(60)}</div>`).join('')}`,
-clusters:()=>`<svg viewBox="0 0 100 100" style="width:100%;height:100%">${[[30,35,18],[68,30,13],[55,70,20],[22,74,10]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${Array.from({length:26},(_,i)=>{const a=[[30,35,18],[68,30,13],[55,70,20],[22,74,10]][i%4];const r=a[2]*.7*Math.abs(Math.sin(i*7.1));const t=i*2.4;return `<circle cx="${a[0]+r*Math.cos(t)}" cy="${a[1]+r*Math.sin(t)}" r="2" fill="currentColor"/>`}).join('')}</svg>`,
-audit:()=>`<div class="blk" style="height:52px;position:relative"><span style="position:absolute;left:12%;top:20%;width:40%;height:40%;border:1.5px solid var(--bad);border-radius:4px"></span><span style="position:absolute;right:10%;bottom:14%;width:24%;height:30%;border:1.5px solid var(--warn);border-radius:4px"></span></div>${ln(80)}${ln(60)}${ln(70)}`,
-spec:()=>`${ln(45)}${[1,2,3].map(i=>`<div class="row"><span style="font-size:9px;color:var(--mut)">${i}.</span>${ln(55+i*10)}</div>`).join('')}<div class="row"><span class="dot" style="background:var(--warn)"></span>${ln(50)}</div>${ln(65)}`,
-assist:()=>`<div class="blk" style="align-self:flex-end;width:60%;height:14px;background:var(--ink)"></div><div style="display:grid;gap:4px;width:85%">${ln(90)}${ln(70)}</div><div class="row">${[1,2].map(()=>`<span style="border:1px solid var(--line);border-radius:6px;padding:3px 5px;width:36px"><i style="height:4px"></i></span>`).join('')}</div><div class="row" style="margin-top:auto"><span class="blk" style="flex:1;height:24px"></span><span class="blk" style="flex:1;height:24px;border-color:var(--ink)"></span></div>`,
-chat:()=>`<div class="blk" style="align-self:flex-end;width:65%;height:16px;background:var(--ink)"></div><div class="blk" style="width:80%;height:30px"></div><div class="blk" style="align-self:flex-end;width:50%;height:16px;background:var(--ink)"></div><div class="blk" style="width:70%;height:22px"></div>`,
-minutes:()=>`${ln(50)}<div class="row"><span class="blk" style="width:28px;height:28px;border-radius:50%"></span><div style="flex:1;display:grid;gap:4px">${ln(90)}${ln(70)}</div></div>${[1,2,3].map(()=>`<div class="row"><span class="blk" style="width:9px;height:9px"></span>${ln(65)}</div>`).join('')}`,
-form:()=>`${ln(55)}${[1,2].map(()=>`<div class="blk" style="height:16px"></div>`).join('')}<div class="row">${['','',''].map((x,i)=>`<span class="blk" style="flex:1;height:14px;${i==0?'background:var(--ink)':''}"></span>`).join('')}</div>${ln(40)}`,
-code:()=>`<div class="blk" style="flex:1;padding:6px;display:grid;gap:4px;background:#0b0b0c;border-color:#0b0b0c">${[40,70,55,80,35,60].map((w,i)=>`<i style="width:${w}%;margin-left:${(i%3)*8}px;background:${i%2?'#555':'#999'}"></i>`).join('')}</div>`,
-core:()=>`<div style="flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px">${[0,1].map(s=>`<div style="display:grid;gap:6px">${[1,2,3].map(()=>`<span class="blk" style="height:14px"></span>`).join('')}</div>`).join('<span class="blk" style="width:34px;height:34px;background:var(--ink);border-radius:8px"></span>')}</div>`,
-rag:()=>`<div class="row"><span class="blk" style="flex:1;height:14px"></span><span class="blk" style="width:14px;height:14px;background:var(--ink)"></span></div>${[90,80,0,0].map((w,i)=>`<div class="row"><span style="width:3px;height:18px;border-radius:2px;background:${w?'var(--ink)':'var(--line)'}"></span><div style="flex:1;display:grid;gap:4px">${ln(w||55+i*8)}${ln((w||60)-25)}</div></div>`).join('')}`
+score:()=>`${ln(40)}<div class="mi-num" style="font-size:16px;font-weight:700"></div><div class="meter" style="margin:0"><i class="mi-grow" style="width:78%"></i></div>${['ok','bad','warn'].map((c,i)=>`<div class="row mi-in" style="${d(1+i*.4)}"><span class="dot" style="background:var(--${c})"></span>${ln(60)}</div>`).join('')}`,
+clusters:()=>{const C=[[30,35,18],[68,30,13],[55,70,20],[22,74,10]];return `<svg viewBox="0 0 100 100" style="width:100%;height:100%">${C.map((c,i)=>`<circle class="mi-ring" style="${d(i*.3)}" cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${Array.from({length:26},(_,i)=>{const a=C[i%4],r=a[2]*.7*Math.abs(Math.sin(i*7.1)),t=i*2.4,x=a[0]+r*Math.cos(t),y=a[1]+r*Math.sin(t);return `<circle class="mi-gather" style="--dx:${((50-x)*.8+(i*13)%17-8).toFixed(1)}px;--dy:${((50-y)*.8+(i*7)%15-7).toFixed(1)}px;${d((i%5)*.08)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="currentColor"/>`}).join('')}</svg>`},
+audit:()=>`<div class="blk" style="height:52px;position:relative;overflow:hidden;flex:none"><span class="mi-scan" style="position:absolute;left:0;right:0;top:0;height:2px;background:currentColor;opacity:.35"></span><span class="mi-in" style="${d(.9)}position:absolute;left:12%;top:20%;width:40%;height:40%;border:1.5px solid var(--bad);border-radius:4px"></span><span class="mi-in" style="${d(1.6)}position:absolute;right:10%;bottom:14%;width:24%;height:30%;border:1.5px solid var(--warn);border-radius:4px"></span></div>${[80,60,70].map((w,i)=>`<i class="mi-grow" style="width:${w}%;${d(2.2+i*.3)}"></i>`).join('')}`,
+spec:()=>`<i class="mi-grow" style="width:45%"></i>${[1,2,3].map(i=>`<div class="row"><span style="font-size:9px;color:var(--mut)">${i}.</span><i class="mi-grow" style="width:${55+i*10}%;${d(i*.4)}"></i></div>`).join('')}<div class="row"><span class="dot mi-pulse" style="background:var(--warn);${d(1.8)}"></span><i class="mi-grow" style="width:50%;${d(1.6)}"></i></div><i class="mi-grow" style="width:65%;${d(2)}"></i>`,
+assist:()=>`<div class="blk mi-in" style="align-self:flex-end;width:60%;height:14px;background:var(--ink);flex:none"></div><div style="display:grid;gap:4px;width:85%"><i class="mi-grow" style="width:90%;${d(.6)}"></i><i class="mi-grow" style="width:70%;${d(.9)}"></i></div><div class="row">${[0,1].map(k=>`<span class="mi-in" style="border:1px solid var(--line);border-radius:6px;padding:3px 5px;width:36px;${d(1.3+k*.25)}"><i style="height:4px"></i></span>`).join('')}</div><div class="row" style="margin-top:auto"><span class="blk mi-in" style="flex:1;height:24px;${d(1.9)}"></span><span class="blk mi-in" style="flex:1;height:24px;border-color:var(--ink);${d(2.4)}"></span></div>`,
+chat:()=>[['flex-end','65%',16,1],['flex-start','80%',30,0],['flex-end','50%',16,1],['flex-start','70%',22,0]].map(([a,w,h,me],i)=>`<div class="blk mi-in" style="align-self:${a};width:${w};height:${h}px;flex:none;${me?'background:var(--ink);':''}${d(i*.9)}"></div>`).join(''),
+code:()=>`<div class="blk" style="flex:1;padding:6px;display:grid;gap:4px;align-content:start;background:#0b0b0c;border-color:#0b0b0c">${[40,70,55,80,35,60].map((w,i)=>`<i class="mi-grow" style="width:${w}%;margin-left:${(i%3)*8}px;background:${i%2?'#555':'#999'};${d(i*.35)}"></i>`).join('')}</div>`,
+// Gateway: Pakete laufen von den Tools links durch den Kern zu den Systemen rechts
+core:()=>{const L=[18,50,82];return `<svg viewBox="0 0 200 100" style="width:100%;height:100%">${L.map(y=>`<line x1="52" y1="${y}" x2="82" y2="50" stroke="currentColor" stroke-opacity=".25"/><line x1="118" y1="50" x2="148" y2="${y}" stroke="currentColor" stroke-opacity=".25"/><rect x="8" y="${y-8}" width="44" height="16" rx="4" fill="var(--soft)" stroke="var(--line)"/><rect x="148" y="${y-8}" width="44" height="16" rx="4" fill="var(--soft)" stroke="var(--line)"/>`).join('')}<rect class="mi-beat" x="82" y="32" width="36" height="36" rx="8" fill="currentColor"/>${L.map((y,i)=>`<circle class="mi-move" style="--dx:30px;--dy:${50-y}px;${d(i*.7)}" cx="52" cy="${y}" r="2.6" fill="currentColor"/><circle class="mi-move" style="--dx:30px;--dy:${y-50}px;${d(i*.7+1.1)}" cx="118" cy="50" r="2.6" fill="currentColor"/>`).join('')}</svg>`},
+// MCP-Server in der Mitte, Assistent und Tools als Clients; Anfragen pendeln hin und zurück
+mcp:()=>{const P=[[28,22],[28,78],[172,22],[172,78]];return `<svg viewBox="0 0 200 100" style="width:100%;height:100%">${P.map(([x,y])=>`<line x1="${x}" y1="${y}" x2="100" y2="50" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 3"/>`).join('')}${P.map(([x,y],i)=>`<rect x="${x-18}" y="${y-9}" width="36" height="18" rx="5" fill="var(--soft)" stroke="var(--line)"/><rect x="${x-11}" y="${y-2}" width="${12+i*3}" height="4" rx="2" fill="var(--line)"/>`).join('')}${P.map(([x,y],i)=>`<circle class="mi-shuttle" style="--dx:${x-100}px;--dy:${y-50}px;${d(i*.55)}" cx="100" cy="50" r="2.6" fill="currentColor"/>`).join('')}<circle class="mi-ring2" cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-opacity=".3"/><rect x="78" y="36" width="44" height="28" rx="7" fill="currentColor"/><text x="100" y="53.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)" font-family="Inter,system-ui,sans-serif">MCP</text></svg>`},
+// Neuronales Netz: Aktivierung läuft Schicht für Schicht von links nach rechts
+rag:()=>{const X=[22,74,126,178],N=[4,5,5,3],pos=N.map((n,l)=>Array.from({length:n},(_,k)=>[X[l],50+(k-(n-1)/2)*18]));let e='',c='';
+  for(let l=0;l<3;l++)pos[l].forEach(a=>pos[l+1].forEach(b=>{e+=`<line class="mi-edge" style="${d(l*.45+.2)}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor"/>`}));
+  pos.forEach((L,l)=>L.forEach((p,k)=>{const on=(k*7+l*3)%3!==0;c+=`<circle${on?` class="mi-fire" style="${d(l*.45)}"`:''} cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${on?'currentColor':'var(--bg)'}" stroke="currentColor"/>`}));
+  return `<svg viewBox="0 0 200 100" style="width:100%;height:100%">${e}${c}</svg>`}
 };
 const cards=[
 ['Requirements management engine','Capture · score · trace','Manages requirements from documents, Jira and Confluence in one place. It removes duplicates, scores clarity and testability, and links each requirement to its use cases and stories.',['Jira & Confluence API','LLM'],'score'],
@@ -293,7 +331,7 @@ const cards=[
 ['Code conversion engine','Prototype → framework code','Learns the conventions of the target repository and converts prototype components into framework code. An 11-point merge gate checks every result.',['AST','Code LLM'],'code'],
 ['Integration gateway','One route to external systems','Connects the tools to Jira, Confluence and AI models. Each tool gets its own permissions, and every write needs a click.',['Desktop app','Permissions'],'core'],
 ['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with a built-in AI assistant. Users test them before anyone writes production code.',['Figma Make','React'],'chat'],
-['Requirements MCP server','One interface for all tools','Gives the assistant and every tool access to the team\'s requirements through one standard interface, so they all work from the same source.',['MCP','Retrieval'],'list',true],
+['Requirements MCP server','One interface for all tools','Gives the assistant and every tool access to the team\'s requirements through one standard interface, so they all work from the same source.',['MCP','Retrieval'],'mcp',true],
 ['Knowledge RAG','Requirements · use cases · sources','Indexes requirements, use cases, stories and their sources and finds the passages that matter for each question. Every answer cites the material it comes from.',['RAG','Retrieval'],'rag',true]
 ];
 const slug=s=>'c-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
@@ -315,6 +353,9 @@ document.querySelectorAll('#gridm .flip').forEach(f=>{
 });
 
 
+
+// Kartengrafiken animieren nur, solange sie im Bild sind
+{const ms=document.querySelectorAll('#gridm .mini');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)));ms.forEach(m=>io.observe(m))}else ms.forEach(m=>m.classList.add('vis'))}
 
 // Schritte im Ablauf: Klick zeigt Details und verwandte Karten
 const info=[
