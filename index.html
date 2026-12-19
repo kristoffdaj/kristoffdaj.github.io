@@ -176,7 +176,42 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 @keyframes mi-ring2{0%{transform:scale(.8);stroke-opacity:.5}100%{transform:scale(1.6);stroke-opacity:0}}
 @keyframes mi-edge{0%,100%{stroke-opacity:.12}25%,45%{stroke-opacity:.6}}
 @keyframes mi-fire{0%,100%{fill:var(--bg)}20%,55%{fill:currentColor}}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}.card,.card.wide{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:start}.card .mini,.card.wide .mini{order:-1;height:92px}}
+/* Chatfenster (Assistent) */
+.win{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.win-bar{padding:4px 8px;border-bottom:1px solid var(--line);background:var(--soft)}
+.win-msgs{flex:1;min-height:0;padding:0 8px 6px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.bub{flex:none;overflow:hidden;max-height:44px;margin-top:5px;padding:5px 7px;border:1px solid var(--line);border-radius:9px 9px 9px 3px;background:var(--soft);align-self:flex-start;box-sizing:border-box}
+.bub.me{align-self:flex-end;border-radius:9px 9px 3px 9px;background:var(--ink);border-color:var(--ink)}
+.bub.me i{background:var(--bg);opacity:.45}
+.bub .src{display:inline-block;width:22px;height:5px;border:1px solid var(--line);border-radius:3px;margin:5px 4px 0 0}
+.bub b.mi-dot{width:5px;height:5px;border-radius:50%;background:var(--mut);display:block}
+.bub.m-t{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}
+.win-in{display:flex;align-items:center;gap:6px;margin:0 6px 6px;padding:4px 4px 4px 8px;border:1px solid var(--line);border-radius:7px}
+.win-in i{flex:none}.win-in b{margin-left:auto;width:11px;height:11px;border-radius:4px;background:var(--ink)}
+.m-1{animation:m-1 8s infinite both}.m-t{animation:m-t 8s infinite both}.m-2{animation:m-2 8s infinite both}.m-3{animation:m-3 8s infinite both}
+@keyframes m-1{0%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}5%,88%{max-height:44px;margin-top:5px;padding-top:5px;padding-bottom:5px;border-width:1px;opacity:1}94%{opacity:0}100%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}}
+@keyframes m-t{0%,10%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}14%,26%{max-height:44px;margin-top:5px;padding-top:5px;padding-bottom:5px;border-width:1px;opacity:1}30%,100%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}}
+@keyframes m-2{0%,26%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}32%,88%{max-height:44px;margin-top:5px;padding-top:5px;padding-bottom:5px;border-width:1px;opacity:1}94%{opacity:0}100%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}}
+@keyframes m-3{0%,52%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}58%,88%{max-height:44px;margin-top:5px;padding-top:5px;padding-bottom:5px;border-width:1px;opacity:1}94%{opacity:0}100%{max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;opacity:0}}
+/* Prototyp */
+.pt{flex:1;min-height:0;position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.pt-s{position:absolute;inset:0;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.pt-b{transform:translateX(105%);border-left:1px solid var(--line)}
+.pt-btn{margin-top:auto;width:42%;height:16px;border-radius:5px;background:var(--ink)}
+.pt-ai{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink)}
+.pt-ai i{width:3px!important;height:3px!important;border-radius:50%;background:var(--bg)!important}
+.pt-cur{position:absolute;left:22%;bottom:6px;width:11px;height:15px;color:var(--ink)}
+.mi-dot{animation:mi-dot 1s var(--d,0s) infinite}
+.mi-slide{animation:mi-slide 6s infinite both}
+.mi-press{transform-origin:center;animation:mi-press 6s infinite both}
+.mi-pop{animation:mi-pop 6s infinite both}
+.mi-cursor{animation:mi-cursor 6s infinite both}
+@keyframes mi-dot{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}
+@keyframes mi-slide{0%,36%{transform:translateX(105%)}46%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes mi-press{0%,30%,38%,100%{transform:none}33%{transform:scale(.9)}}
+@keyframes mi-pop{0%,52%{transform:scale(0)}58%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes mi-cursor{0%{transform:translate(70px,-40px);opacity:0}8%{opacity:1}28%,34%{transform:none;opacity:1}33%{transform:scale(.85)}42%,100%{transform:none;opacity:0}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:1fr}.card,.card.wide{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:start}.card .mini,.card.wide .mini{order:-1;height:124px}}
 /* Je zwei Karten als Karteikarte, die sich beim Antippen umdreht */
 @media(min-width:641px){#gridm .m-only{display:none}}
 @media(max-width:640px){#gridm .d-only{display:none}}
@@ -309,8 +344,10 @@ score:()=>`${ln(40)}<div class="mi-num" style="font-size:16px;font-weight:700"><
 clusters:()=>{const C=[[30,35,18],[68,30,13],[55,70,20],[22,74,10]];return `<svg viewBox="0 0 100 100" style="width:100%;height:100%">${C.map((c,i)=>`<circle class="mi-ring" style="${d(i*.3)}" cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`).join('')}${Array.from({length:26},(_,i)=>{const a=C[i%4],r=a[2]*.7*Math.abs(Math.sin(i*7.1)),t=i*2.4,x=a[0]+r*Math.cos(t),y=a[1]+r*Math.sin(t);return `<circle class="mi-gather" style="--dx:${((50-x)*.8+(i*13)%17-8).toFixed(1)}px;--dy:${((50-y)*.8+(i*7)%15-7).toFixed(1)}px;${d((i%5)*.08)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="currentColor"/>`}).join('')}</svg>`},
 audit:()=>`<div class="blk" style="height:52px;position:relative;overflow:hidden;flex:none"><span class="mi-scan" style="position:absolute;left:0;right:0;top:0;height:2px;background:currentColor;opacity:.35"></span><span class="mi-in" style="${d(.9)}position:absolute;left:12%;top:20%;width:40%;height:40%;border:1.5px solid var(--bad);border-radius:4px"></span><span class="mi-in" style="${d(1.6)}position:absolute;right:10%;bottom:14%;width:24%;height:30%;border:1.5px solid var(--warn);border-radius:4px"></span></div>${[80,60,70].map((w,i)=>`<i class="mi-grow" style="width:${w}%;${d(2.2+i*.3)}"></i>`).join('')}`,
 spec:()=>`<i class="mi-grow" style="width:45%"></i>${[1,2,3].map(i=>`<div class="row"><span style="font-size:9px;color:var(--mut)">${i}.</span><i class="mi-grow" style="width:${55+i*10}%;${d(i*.4)}"></i></div>`).join('')}<div class="row"><span class="dot mi-pulse" style="background:var(--warn);${d(1.8)}"></span><i class="mi-grow" style="width:50%;${d(1.6)}"></i></div><i class="mi-grow" style="width:65%;${d(2)}"></i>`,
-assist:()=>`<div class="blk mi-in" style="align-self:flex-end;width:60%;height:14px;background:var(--ink);flex:none"></div><div style="display:grid;gap:4px;width:85%"><i class="mi-grow" style="width:90%;${d(.6)}"></i><i class="mi-grow" style="width:70%;${d(.9)}"></i></div><div class="row">${[0,1].map(k=>`<span class="mi-in" style="border:1px solid var(--line);border-radius:6px;padding:3px 5px;width:36px;${d(1.3+k*.25)}"><i style="height:4px"></i></span>`).join('')}</div><div class="row" style="margin-top:auto"><span class="blk mi-in" style="flex:1;height:24px;${d(1.9)}"></span><span class="blk mi-in" style="flex:1;height:24px;border-color:var(--ink);${d(2.4)}"></span></div>`,
-chat:()=>[['flex-end','65%',16,1],['flex-start','80%',30,0],['flex-end','50%',16,1],['flex-start','70%',22,0]].map(([a,w,h,me],i)=>`<div class="blk mi-in" style="align-self:${a};width:${w};height:${h}px;flex:none;${me?'background:var(--ink);':''}${d(i*.9)}"></div>`).join(''),
+// Chatfenster: Nachrichten wachsen von unten nach, ältere rutschen nach oben weg (wie beim Scrollen); Eingabezeile unten
+assist:()=>`<div class="win"><div class="win-bar"><i style="width:34%"></i></div><div class="win-msgs"><div class="bub me m-1" style="width:58%"><i style="width:80%"></i></div><div class="bub m-t" style="width:40px"><span style="display:flex;gap:3px">${[0,1,2].map(k=>`<b class="mi-dot" style="${d(k*.15)}"></b>`).join('')}</span></div><div class="bub m-2" style="width:78%"><i style="width:92%"></i><i style="width:64%;margin-top:4px"></i><span class="src"></span><span class="src"></span></div><div class="bub me m-3" style="width:44%"><i style="width:75%"></i></div></div><div class="win-in"><i style="width:40%"></i><b></b></div></div>`,
+// Klickbarer Prototyp: Zeiger klickt den Button, die nächste Seite schiebt sich herein, der KI-Assistent öffnet sich
+proto:()=>`<div class="pt"><div class="pt-s"><i style="width:35%;height:7px;background:currentColor;opacity:.7"></i><i style="width:80%"></i><i style="width:62%"></i><span class="pt-btn mi-press"></span></div><div class="pt-s pt-b mi-slide"><i style="width:45%;height:7px;background:currentColor;opacity:.7"></i><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><span class="blk" style="height:22px"></span><span class="blk" style="height:22px"></span></div><i style="width:70%"></i><span class="pt-ai mi-pop"><i></i><i></i><i></i></span></div><svg class="pt-cur mi-cursor" viewBox="0 0 12 16"><path d="M1 1v12l3.2-3 2.3 5 2-1-2.3-4.8H11z" fill="currentColor" stroke="var(--bg)" stroke-width="1"/></svg></div>`,
 code:()=>`<div class="blk" style="flex:1;padding:6px;display:grid;gap:4px;align-content:start;background:#0b0b0c;border-color:#0b0b0c">${[40,70,55,80,35,60].map((w,i)=>`<i class="mi-grow" style="width:${w}%;margin-left:${(i%3)*8}px;background:${i%2?'#555':'#999'};${d(i*.35)}"></i>`).join('')}</div>`,
 // Gateway: Pakete laufen von den Tools links durch den Kern zu den Systemen rechts
 core:()=>{const L=[18,50,82];return `<svg viewBox="0 0 200 100" style="width:100%;height:100%">${L.map(y=>`<line x1="52" y1="${y}" x2="82" y2="50" stroke="currentColor" stroke-opacity=".25"/><line x1="118" y1="50" x2="148" y2="${y}" stroke="currentColor" stroke-opacity=".25"/><rect x="8" y="${y-8}" width="44" height="16" rx="4" fill="var(--soft)" stroke="var(--line)"/><rect x="148" y="${y-8}" width="44" height="16" rx="4" fill="var(--soft)" stroke="var(--line)"/>`).join('')}<rect class="mi-beat" x="82" y="32" width="36" height="36" rx="8" fill="currentColor"/>${L.map((y,i)=>`<circle class="mi-move" style="--dx:30px;--dy:${50-y}px;${d(i*.7)}" cx="52" cy="${y}" r="2.6" fill="currentColor"/><circle class="mi-move" style="--dx:30px;--dy:${y-50}px;${d(i*.7+1.1)}" cx="118" cy="50" r="2.6" fill="currentColor"/>`).join('')}</svg>`},
@@ -330,7 +367,7 @@ const cards=[
 ['Project-internal AI assistant','Confluence · Jira · requirements','Answers questions from Confluence, Jira and the requirements base, with a source for every answer. It writes changes only after you approve them.',['RAG','MCP'],'assist'],
 ['Code conversion engine','Prototype → framework code','Learns the conventions of the target repository and converts prototype components into framework code. An 11-point merge gate checks every result.',['AST','Code LLM'],'code'],
 ['Integration gateway','One route to external systems','Connects the tools to Jira, Confluence and AI models. Each tool gets its own permissions, and every write needs a click.',['Desktop app','Permissions'],'core'],
-['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with a built-in AI assistant. Users test them before anyone writes production code.',['Figma Make','React'],'chat'],
+['Interactive prototypes','Clickable before code','Multi-page clickable prototypes with a built-in AI assistant. Users test them before anyone writes production code.',['Figma Make','React'],'proto'],
 ['Requirements MCP server','One interface for all tools','Gives the assistant and every tool access to the team\'s requirements through one standard interface, so they all work from the same source.',['MCP','Retrieval'],'mcp',true],
 ['Knowledge RAG','Requirements · use cases · sources','Indexes requirements, use cases, stories and their sources and finds the passages that matter for each question. Every answer cites the material it comes from.',['RAG','Retrieval'],'rag',true]
 ];
