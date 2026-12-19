@@ -30,7 +30,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
 p,.lead,.tags,.stepinfo p,.card p{text-wrap:pretty}
-.k,.step span,.steps span,.side span,.fd,.float b{text-wrap:balance}
+.k,.step span,.steps span,.side span,.fd{text-wrap:balance}
 h2{font-size:clamp(28px,4vw,40px)}
 .lab{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px}
 .lead{color:var(--mut);max-width:62ch;margin:14px 0 0}
@@ -56,50 +56,35 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 </div></header>
 
 <style>
-.hero{position:relative;padding:96px 0 80px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(30px,4.3vw,54px)}
-.hero p{font-size:18px}
+/* Hero: eine zentrierte Spalte (mobil linksbündig), darunter das Wellenband über die volle Breite */
+.hero{position:relative;padding:80px 0 0;overflow:hidden}
+.hero .wrap{text-align:center}
+.hero h1{font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;line-height:1.04;max-width:18ch;margin:0 auto}
+.hero .intro{max-width:640px;margin:32px auto 0}
+.hero .intro p{margin:0}
+.hero .intro .me{font-size:20px;line-height:1.55}
+.hero .intro .lead{font-size:17px;line-height:1.6;max-width:none;margin-top:16px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.art{position:relative;height:440px}
-#wave{position:absolute;inset:-40px -120px -40px -40px;width:calc(100% + 160px);height:calc(100% + 80px)}
+.hero .cta{justify-content:center;margin-top:32px}
+.art{position:relative;height:240px;margin-top:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent)}
+#wave{position:absolute;inset:0;width:100%;height:100%}
 #wave path{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:.7}
-.float{position:absolute;right:6%;bottom:8%;width:min(320px,70%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:16px;font-size:13px}
-.float b{display:block;font-size:14px;margin-bottom:10px}
 .meter{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 12px}
 .meter i{display:block;height:100%;width:82%;background:var(--ok)}
-/* Weg einer Idee: Stationen mit Status-Punkt, verbunden durch eine Linie */
-.path{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.path li{display:grid;grid-template-columns:9px minmax(0,1fr);gap:0 12px;position:relative}
-.path li:not(:last-child)::before{content:"";position:absolute;left:4px;top:13px;bottom:-14px;border-left:1px solid var(--line)}
-.path .dot{margin-top:4px;position:relative}
-.path .dot.open{background:var(--card);border:1.5px solid var(--ink)}
-.path strong{font-size:13px}
-.path span:last-child{grid-column:2;color:var(--mut)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{height:300px;margin-top:-10px}#wave{inset:-20px -24px;width:calc(100% + 48px);height:calc(100% + 40px)}.float{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(320px,100%)}}
+@media(max-width:860px){.hero{padding-top:64px}.hero .wrap{text-align:left}.hero h1{margin:0}.hero .intro{margin:24px 0 0}.hero .intro .me{font-size:18px}.hero .cta{justify-content:flex-start}.art{height:180px;margin-top:32px}}
 </style>
 <main>
 <section class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>AI-assisted product development&nbsp;&amp; business engineering</h1>
-    <p class="lead">I'm Kristoff, a Business Engineer. I like taking an idea that's still a bit fuzzy and turning it into something people can click through and try: prototypes, clear requirements, and staying with it until it's live.</p>
+  <h1>AI-assisted product development&nbsp;&amp; business engineering</h1>
+  <div class="intro">
+    <p class="me">I'm Kristoff, a Business Engineer. I like taking an idea that's still a bit fuzzy and turning it into something people can click through and try: prototypes, clear requirements, and staying with it until it's live.</p>
     <p class="lead">I also build AI tools that do the boring parts. Below: how they fit into one workflow, a selection of them, and one up close.</p>
     <div class="cta"><a class="btn p" href="#work">View portfolio</a><a class="btn" href="#system">How it fits together</a></div>
   </div>
-  <div class="art" aria-hidden="true">
-    <svg id="wave"></svg>
-    <div class="float">
-      <b>Replacement laptop request</b>
-      <ol class="path">
-        <li><span class="dot" style="background:var(--ok)"></span><strong>Idea</strong><span>Employees wait too long for a new laptop</span></li>
-        <li><span class="dot" style="background:var(--warn)"></span><strong>Requirements</strong><span>Clear and testable, one open question</span></li>
-        <li><span class="dot" style="background:var(--ok)"></span><strong>Prototype</strong><span>Clickable, tested with users</span></li>
-        <li><span class="dot open"></span><strong>Live</strong><span>In rollout</span></li>
-      </ol>
-    </div>
-  </div>
-</div></section>
+</div>
+<div class="art" aria-hidden="true"><svg id="wave"></svg></div>
+</section>
 
 <style>
 .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:44px;counter-reset:s}
