@@ -100,14 +100,20 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .step[aria-pressed=true]{--lift:-3px}
 .step[aria-pressed=true] .ic{border-color:var(--ink);background:var(--card);box-shadow:0 10px 24px rgba(0,0,0,.10)}
 .step[aria-pressed=true] b::after{transform:scaleX(1)}
-.stepinfo{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;overflow:hidden;transition:height .4s cubic-bezier(.2,.7,.3,1)}
+.si-wrap{position:relative;margin-top:28px}
+.si-arrow{position:absolute;top:-7px;left:var(--ax,40px);width:14px;height:14px;margin-left:-7px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg);z-index:1;transition:left .35s cubic-bezier(.2,.7,.3,1)}
+.stepinfo{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 24px;overflow:hidden;transition:height .4s cubic-bezier(.2,.7,.3,1)}
 .si{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:start;transition:opacity .22s ease,transform .22s ease}
 .si.out{opacity:0;transform:translateY(6px)}
-.stepinfo h3{font-size:20px}
-.stepinfo p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stepinfo p{margin:0;color:light-dark(#2e3035,#d4d5d8);font-size:16px;line-height:1.6}
 .stepinfo .rel{font-size:13px;color:var(--mut);margin-bottom:8px}
-.stepinfo .tags a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;transition:border-color .2s}
-.stepinfo .tags a:hover{border-color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl a{display:flex;flex-direction:column;gap:1px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tl li:last-child a{border-bottom:0;padding-bottom:0}
+.tl b{font-size:14px;font-weight:600}
+.tl span{font-size:13px;color:var(--mut)}
+.tl a:hover b,.tl a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
 .card.hl,.flip.hl{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:860px){.si{grid-template-columns:1fr;gap:16px}}
 .step:not(:last-child)::after{content:"";position:absolute;top:36px;left:calc(50% + 40px);right:calc(-50% + 34px);border-top:1px dashed var(--line)}
@@ -117,13 +123,13 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .flow.anim .ic{transform:translateY(var(--lift)) scale(calc(.86 + .14*var(--p,0)))}
 .flow.anim .step::after{transform:scaleX(var(--l,0));transform-origin:left}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.step::after{display:none}}
-@media(max-width:640px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}.step span{display:none}.step b{font-size:14px}.stepinfo{margin-top:20px;padding:18px 18px}}
+@media(max-width:640px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}.step span{display:none}.step b{font-size:14px}.si-wrap{margin-top:20px}.stepinfo{padding:18px 18px}}
 </style>
 <section id="system" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2>AI across the product lifecycle</h2>
-  <p class="lead">Every product goes through these stages. My tools take over the routine work in each one, link every result to its source and leave the decisions with people. Select a stage for details.</p>
+  <p class="lead">Every product goes through these six stages. For each one I've built tools that take over the routine work, so the time goes into decisions. Every result shows its source.</p>
   <div class="flow" id="flow" role="group" aria-label="Product journey steps"></div>
-  <div class="stepinfo" id="stepinfo" aria-live="polite"></div>
+  <div class="si-wrap"><span class="si-arrow" aria-hidden="true"></span><div class="stepinfo" id="stepinfo" aria-live="polite"></div></div>
 </div></section>
 
 <style>
@@ -396,20 +402,24 @@ document.querySelectorAll('#gridm .flip').forEach(f=>{
 
 // Schritte im Ablauf: Klick zeigt Details und verwandte Karten
 const info=[
-['Ask questions across Confluence, Jira and the requirements base and get answers that always point to their sources.',['Project-internal AI assistant','Requirements MCP server','Knowledge RAG']],
-['Interviews, user tests and workshops are coded and clustered into findings that stay traceable to the original quote.',['Research synthesis']],
-['Requirements are pulled from documents, Jira and Confluence, deduplicated, scored for clarity and testability, and linked to use cases and stories.',['Requirements management engine','Use case review']],
-['Use cases, screens and clickable prototypes are checked before development starts, so gaps surface while they are still cheap to fix.',['Use case review','Interface & accessibility audit','Interactive prototypes']],
-['Prototype components are converted into framework code that follows the target repository\'s conventions and passes a merge gate.',['Code conversion engine']],
-['One gateway connects the tools to Jira, Confluence and AI, with permissions per tool and one shared knowledge base for all of them.',['Integration gateway','Requirements MCP server','Knowledge RAG']]
+['Ask a question about the project and get an answer from Confluence, Jira and the requirements base, with the source next to it.',['Project-internal AI assistant','Requirements MCP server','Knowledge RAG']],
+['Interviews, user tests and workshops get coded and clustered into findings. Each finding keeps the quote it came from.',['Research synthesis']],
+['Requirements from documents, Jira and Confluence land in one place, without duplicates, scored for clarity and testability and linked to use cases and stories.',['Requirements management engine','Use case review']],
+['Use cases, screens and prototypes get checked before development starts, while gaps are still cheap to fix.',['Use case review','Interface & accessibility audit','Interactive prototypes']],
+['Prototype components become framework code that follows the conventions of the target repository and passes a merge gate.',['Code conversion engine']],
+['One gateway connects every tool to Jira, Confluence and AI models, with its own permissions per tool and one shared knowledge base.',['Integration gateway','Requirements MCP server','Knowledge RAG']]
 ];
 const stepBtns=[...document.querySelectorAll('#flow .step')],stepInfo=document.getElementById('stepinfo');
-const stepHTML=i=>{const [txt,rel]=info[i];return `<div><h3>${flow[i][1]}</h3><p>${txt}</p></div><div><div class="rel">Related capabilities</div><div class="tags">${rel.map(r=>`<a href="#${slug(r)}">${r}</a>`).join('')}</div></div>`};
+const stepHTML=i=>{const [txt,rel]=info[i];return `<div><h3 class="vh">${flow[i][1]}</h3><p>${txt}</p></div><div><div class="rel">Tools for this stage</div><ul class="tl">${rel.map(r=>`<li><a href="#${slug(r)}"><b>${r}</b><span>${byName(r)[1]}</span></a></li>`).join('')}</ul></div>`};
+// Pfeil über der Detailbox zeigt auf den gewählten Schritt
+const siArrow=document.querySelector('.si-arrow');
+const placeArrow=()=>{const b=stepBtns[curStep];if(!b)return;const r=(b.querySelector('.ic')||b).getBoundingClientRect(),w=siArrow.parentElement.getBoundingClientRect();siArrow.style.setProperty('--ax',Math.round(r.left+r.width/2-w.left)+'px')};
+addEventListener('resize',placeArrow);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let curStep=-1,swapT=0;
 // Wechsel: alter Inhalt blendet aus, Box gleitet auf die neue Höhe, neuer Inhalt blendet ein
 const reveal=h=>{const r=stepInfo.getBoundingClientRect(),over=r.top+h+16-innerHeight;if(over>0)scrollBy({top:Math.min(over,r.top-80),behavior:reduce?'auto':'smooth'})};
-const showStep=(i,user)=>{if(i===curStep)return;curStep=i;stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+const showStep=(i,user)=>{if(i===curStep)return;curStep=i;placeArrow();stepBtns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   const si=stepInfo.querySelector('.si');
   if(!si||reduce){stepInfo.innerHTML=`<div class="si">${stepHTML(i)}</div>`;if(user)reveal(stepInfo.offsetHeight);return}
   clearTimeout(swapT);si.classList.add('out');
